@@ -97,6 +97,7 @@
 
   let state = loadState();
   let uiPhase = "QUESTION"; // "QUESTION" | "REVEALED"
+  let revealedCardId = null;
   let lastActionUndoableId = null;
   let newWordDirection = "EN_IT";
   let wordIndexCache = null;
@@ -495,6 +496,7 @@
       btn.addEventListener("click", () => {
         state.activeDay = day;
         uiPhase = "QUESTION";
+        revealedCardId = null;
         lastActionUndoableId = null;
         saveState();
         render();
@@ -524,7 +526,7 @@
     const pct = totalCount > 0 ? Math.round((learnedCount / totalCount) * 100) : 0;
     el.progressFill.style.width = `${pct}%`;
 
-    if (bucket.queue.length === 0) {
+    if (uiPhase === "QUESTION" && bucket.queue.length === 0) {
       el.flashcardSection.classList.add("hidden");
       el.controlsDock.classList.add("hidden");
       el.completeSection.classList.remove("hidden");
@@ -554,13 +556,17 @@
       return;
     }
 
+    const currentId = uiPhase === "REVEALED" && revealedCardId !== null ? revealedCardId : bucket.queue[0];
+    const word = getWordById(currentId);
+    if (!word) {
+      uiPhase = "QUESTION";
+      revealedCardId = null;
+      return;
+    }
+
     el.completeSection.classList.add("hidden");
     el.flashcardSection.classList.remove("hidden");
     el.controlsDock.classList.remove("hidden");
-
-    const currentId = bucket.queue[0];
-    const word = getWordById(currentId);
-    if (!word) return;
     const card = getEffectiveCard(word);
     const mustTypeNow = bucket.mustTypeIds.includes(word.id);
 
@@ -633,17 +639,22 @@
 
   // CASE 2: EN_IT (2 buttons)
   el.btnEnKnow.addEventListener("click", () => {
+    if (uiPhase !== "QUESTION") return;
     const bucket = ensureBucket(getActiveBucketKey());
+    if (bucket.queue.length === 0) return;
     const id = bucket.queue[0];
     const word = getWordById(id);
+    if (!word) return;
     const card = getEffectiveCard(word);
 
     if (!bucket.learnedIds.includes(id)) {
       bucket.learnedIds.push(id);
     }
+    bucket.queue = bucket.queue.filter((x) => x !== id);
     bucket.mustTypeIds = bucket.mustTypeIds.filter((x) => x !== id);
     recordLearned(id);
 
+    revealedCardId = id;
     lastActionUndoableId = id;
     uiPhase = "REVEALED";
     saveState();
@@ -659,12 +670,17 @@
   });
 
   el.btnEnDontKnow.addEventListener("click", () => {
+    if (uiPhase !== "QUESTION") return;
     const bucket = ensureBucket(getActiveBucketKey());
+    if (bucket.queue.length === 0) return;
     const id = bucket.queue[0];
     const word = getWordById(id);
+    if (!word) return;
     const card = getEffectiveCard(word);
 
     recordMistake(id, bucket);
+    requeueFrontCard(bucket);
+    revealedCardId = id;
     lastActionUndoableId = null;
     uiPhase = "REVEALED";
     saveState();
@@ -681,13 +697,16 @@
 
   el.btnUndoKnow.addEventListener("click", () => {
     const bucket = ensureBucket(getActiveBucketKey());
-    const id = bucket.queue[0];
-    if (lastActionUndoableId !== id) return;
+    const id = lastActionUndoableId;
+    if (id === null) return;
 
     bucket.learnedIds = bucket.learnedIds.filter((x) => x !== id);
     recordMistake(id, bucket);
-    lastActionUndoableId = null;
+    bucket.queue = bucket.queue.filter((x) => x !== id);
+    bucket.queue.unshift(id);
     requeueFrontCard(bucket);
+    revealedCardId = null;
+    lastActionUndoableId = null;
     uiPhase = "QUESTION";
     saveState();
     render();
@@ -696,6 +715,7 @@
   // CASE 1: IT_EN (3 options)
   el.typeForm.addEventListener("submit", (evt) => {
     evt.preventDefault();
+    if (uiPhase !== "QUESTION") return;
     const typed = normalizeText(el.englishInput.value);
     if (!typed) {
       el.englishInput.focus();
@@ -703,16 +723,20 @@
     }
 
     const bucket = ensureBucket(getActiveBucketKey());
+    if (bucket.queue.length === 0) return;
     const id = bucket.queue[0];
     const word = getWordById(id);
+    if (!word) return;
     const card = getEffectiveCard(word);
 
     if (card.acceptedEnglish.includes(typed)) {
       if (!bucket.learnedIds.includes(id)) {
         bucket.learnedIds.push(id);
       }
+      bucket.queue = bucket.queue.filter((x) => x !== id);
       bucket.mustTypeIds = bucket.mustTypeIds.filter((x) => x !== id);
       recordLearned(id);
+      revealedCardId = id;
       lastActionUndoableId = null;
       uiPhase = "REVEALED";
       saveState();
@@ -730,6 +754,8 @@
         bucket.mustTypeIds.push(id);
       }
       recordMistake(id, bucket);
+      requeueFrontCard(bucket);
+      revealedCardId = id;
       lastActionUndoableId = null;
       uiPhase = "REVEALED";
       saveState();
@@ -747,14 +773,19 @@
   });
 
   el.btnItHalfKnow.addEventListener("click", () => {
+    if (uiPhase !== "QUESTION") return;
     const bucket = ensureBucket(getActiveBucketKey());
+    if (bucket.queue.length === 0) return;
     const id = bucket.queue[0];
     const word = getWordById(id);
+    if (!word) return;
     const card = getEffectiveCard(word);
 
     if (!bucket.mustTypeIds.includes(id)) {
       bucket.mustTypeIds.push(id);
     }
+    requeueFrontCard(bucket);
+    revealedCardId = id;
     lastActionUndoableId = null;
     uiPhase = "REVEALED";
     saveState();
@@ -770,12 +801,17 @@
   });
 
   el.btnItDontKnow.addEventListener("click", () => {
+    if (uiPhase !== "QUESTION") return;
     const bucket = ensureBucket(getActiveBucketKey());
+    if (bucket.queue.length === 0) return;
     const id = bucket.queue[0];
     const word = getWordById(id);
+    if (!word) return;
     const card = getEffectiveCard(word);
 
     recordMistake(id, bucket);
+    requeueFrontCard(bucket);
+    revealedCardId = id;
     lastActionUndoableId = null;
     uiPhase = "REVEALED";
     saveState();
@@ -791,12 +827,17 @@
   });
 
   el.btnItStillForgot.addEventListener("click", () => {
+    if (uiPhase !== "QUESTION") return;
     const bucket = ensureBucket(getActiveBucketKey());
+    if (bucket.queue.length === 0) return;
     const id = bucket.queue[0];
     const word = getWordById(id);
+    if (!word) return;
     const card = getEffectiveCard(word);
 
     recordMistake(id, bucket);
+    requeueFrontCard(bucket);
+    revealedCardId = id;
     lastActionUndoableId = null;
     uiPhase = "REVEALED";
     saveState();
@@ -812,16 +853,9 @@
   });
 
   el.btnNextCard.addEventListener("click", () => {
-    const bucket = ensureBucket(getActiveBucketKey());
-    const id = bucket.queue[0];
-    if (bucket.learnedIds.includes(id)) {
-      bucket.queue.shift();
-    } else {
-      requeueFrontCard(bucket);
-    }
+    revealedCardId = null;
     lastActionUndoableId = null;
     uiPhase = "QUESTION";
-    saveState();
     render();
   });
 
@@ -829,6 +863,8 @@
   el.sundayMode50.addEventListener("click", () => {
     state.sundayMode = "top50";
     uiPhase = "QUESTION";
+    revealedCardId = null;
+    lastActionUndoableId = null;
     saveState();
     render();
   });
@@ -836,6 +872,8 @@
   el.sundayModeAll.addEventListener("click", () => {
     state.sundayMode = "all334";
     uiPhase = "QUESTION";
+    revealedCardId = null;
+    lastActionUndoableId = null;
     saveState();
     render();
   });
@@ -855,6 +893,8 @@
       sessionTotal: hardIds.length
     };
     uiPhase = "QUESTION";
+    revealedCardId = null;
+    lastActionUndoableId = null;
     saveState();
     render();
   });
@@ -863,6 +903,8 @@
     const bucketKey = getActiveBucketKey();
     delete state.days[bucketKey];
     uiPhase = "QUESTION";
+    revealedCardId = null;
+    lastActionUndoableId = null;
     saveState();
     render();
   });
@@ -925,6 +967,11 @@
 
   function deleteCustomWord(wordId) {
     state.customWords = (state.customWords || []).filter((w) => w.id !== wordId);
+    if (revealedCardId === wordId) {
+      revealedCardId = null;
+      lastActionUndoableId = null;
+      uiPhase = "QUESTION";
+    }
     rebuildWordIndex();
     Object.keys(state.days).forEach((key) => {
       syncBucketWithActiveWords(key, state.days[key]);
