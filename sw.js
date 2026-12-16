@@ -1,10 +1,10 @@
-const CACHE_NAME = "word-learning-v3";
+const CACHE_NAME = "word-learning-v4";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./app.js",
-  "./words.js",
+  "./styles.css?v=4",
+  "./app.js?v=4",
+  "./words.js?v=4",
   "./manifest.json",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",
@@ -13,7 +13,17 @@ const ASSETS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        ASSETS.map((url) =>
+          fetch(new Request(url, { cache: "reload" })).then((res) => {
+            if (res && res.status === 200) {
+              return cache.put(url, res);
+            }
+          })
+        )
+      )
+    )
   );
   self.skipWaiting();
 });
@@ -27,12 +37,12 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// Network-first with cache fallback so updates from GitHub Pages arrive cleanly
-// while still working 100% offline on iPhone.
+// Network-first bypassing stale HTTP max-age cache when online,
+// with offline fallback to Cache Storage on iPhone.
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: "no-cache" })
       .then((response) => {
         if (response && response.status === 200 && response.type === "basic") {
           const copy = response.clone();
