@@ -35,7 +35,6 @@
     resetDayCompleteBtn: document.getElementById("resetDayCompleteBtn"),
 
     cardCategory: document.getElementById("cardCategory"),
-    cardIndex: document.getElementById("cardIndex"),
     mustTypeBanner: document.getElementById("mustTypeBanner"),
     directionHint: document.getElementById("directionHint"),
     promptWord: document.getElementById("promptWord"),
@@ -367,10 +366,12 @@
     state.stats[wordId].timesLearned += 1;
   }
 
-  function requeueFrontCard(bucket, delay = 4) {
+  function requeueFrontCard(bucket) {
     if (bucket.queue.length <= 1) return;
     const currentId = bucket.queue.shift();
-    const insertAt = Math.min(delay, bucket.queue.length);
+    const remaining = bucket.queue.length;
+    const minIdx = Math.min(remaining, Math.max(1, Math.floor(remaining * 0.25)));
+    const insertAt = minIdx + Math.floor(Math.random() * (remaining - minIdx + 1));
     bucket.queue.splice(insertAt, 0, currentId);
   }
 
@@ -479,7 +480,6 @@
     const mustTypeNow = bucket.mustTypeIds.includes(word.id);
 
     el.cardCategory.textContent = word.category;
-    el.cardIndex.textContent = word.isCustom ? `★ Tua` : `#${word.id}`;
     el.promptWord.textContent = card.prompt;
 
     if (card.direction === "EN_IT") {
@@ -609,7 +609,7 @@
     bucket.learnedIds = bucket.learnedIds.filter((x) => x !== id);
     recordMistake(id, bucket);
     lastActionUndoableId = null;
-    requeueFrontCard(bucket, 4);
+    requeueFrontCard(bucket);
     uiPhase = "QUESTION";
     saveState();
     render();
@@ -734,7 +734,7 @@
       notesText: word.notes,
       irregular: word.irregular,
       showAudio: true,
-      nextLabel: "Ok, riprovo tra poco →"
+      nextLabel: "Ok, riprovo più tardi →"
     });
   });
 
@@ -744,7 +744,7 @@
     if (bucket.learnedIds.includes(id)) {
       bucket.queue.shift();
     } else {
-      requeueFrontCard(bucket, 4);
+      requeueFrontCard(bucket);
     }
     lastActionUndoableId = null;
     uiPhase = "QUESTION";
