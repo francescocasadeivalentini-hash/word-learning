@@ -23,8 +23,6 @@
     sundayMode50: document.getElementById("sundayMode50"),
     sundayModeAll: document.getElementById("sundayModeAll"),
     addWordBtn: document.getElementById("addWordBtn"),
-    audioBtn: document.getElementById("audioBtn"),
-    settingsBtn: document.getElementById("settingsBtn"),
 
     flashcardSection: document.getElementById("flashcardSection"),
     completeSection: document.getElementById("completeSection"),
@@ -42,7 +40,6 @@
 
     revealBox: document.getElementById("revealBox"),
     revealTag: document.getElementById("revealTag"),
-    revealAudioBtn: document.getElementById("revealAudioBtn"),
     revealAnswer: document.getElementById("revealAnswer"),
     revealAttempt: document.getElementById("revealAttempt"),
     revealNotes: document.getElementById("revealNotes"),
@@ -75,18 +72,7 @@
     newWordNotes: document.getElementById("newWordNotes"),
     addWordFeedback: document.getElementById("addWordFeedback"),
     customWordsCount: document.getElementById("customWordsCount"),
-    customWordsList: document.getElementById("customWordsList"),
-
-    settingsModal: document.getElementById("settingsModal"),
-    closeSettingsBtn: document.getElementById("closeSettingsBtn"),
-    modeDefaultBtn: document.getElementById("modeDefaultBtn"),
-    modeForceWriteBtn: document.getElementById("modeForceWriteBtn"),
-    weeklyStatsText: document.getElementById("weeklyStatsText"),
-    exportBackupBtn: document.getElementById("exportBackupBtn"),
-    importBackupBtn: document.getElementById("importBackupBtn"),
-    importBackupInput: document.getElementById("importBackupInput"),
-    resetTodayBtn: document.getElementById("resetTodayBtn"),
-    resetAllBtn: document.getElementById("resetAllBtn")
+    customWordsList: document.getElementById("customWordsList")
   };
 
   let state = loadState();
@@ -304,49 +290,12 @@
   }
 
   function getEffectiveCard(word) {
-    if (state.directionMode === "force_it_en") {
-      if (word.direction === "IT_EN") {
-        return {
-          direction: "IT_EN",
-          prompt: word.prompt,
-          answer: word.answer,
-          englishText: word.answer,
-          acceptedEnglish: word.acceptedEnglish
-        };
-      }
-      return {
-        direction: "IT_EN",
-        prompt: word.answer,
-        answer: word.prompt,
-        englishText: word.prompt.replace(/\s*\([^)]*\)/g, "").trim(),
-        acceptedEnglish: word.acceptedEnglish
-      };
-    }
-
     return {
       direction: word.direction,
       prompt: word.prompt,
       answer: word.answer,
-      englishText: word.direction === "EN_IT" ? word.prompt : word.answer,
       acceptedEnglish: word.acceptedEnglish
     };
-  }
-
-  function speakEnglish(text) {
-    if (!("speechSynthesis" in window) || !text) return;
-    try {
-      window.speechSynthesis.cancel();
-      const clean = text.replace(/\s*\([^)]*\)/g, "").replace(/\s*\/.*$/, "").trim();
-      const utter = new SpeechSynthesisUtterance(clean);
-      utter.lang = "en-GB";
-      utter.rate = 0.94;
-      const voices = window.speechSynthesis.getVoices();
-      const ukVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("en-gb"));
-      if (ukVoice) utter.voice = ukVoice;
-      window.speechSynthesis.speak(utter);
-    } catch {
-      // Ignore TTS errors
-    }
   }
 
   function recordMistake(wordId, bucket) {
@@ -447,8 +396,6 @@
       el.flashcardSection.classList.add("hidden");
       el.controlsDock.classList.add("hidden");
       el.completeSection.classList.remove("hidden");
-      el.audioBtn.disabled = true;
-      el.audioBtn.style.opacity = "0.4";
 
       const dayName = DAY_LABELS.find((d) => d.day === state.activeDay)?.short || "";
       el.completeTitle.textContent = `Giorno completato (${dayName})!`;
@@ -486,14 +433,10 @@
       el.directionHint.textContent = "Cosa significa?";
       el.mustTypeBanner.classList.add("hidden");
       renderIrregularChips(el.promptIrregularList, word.irregular);
-      el.audioBtn.disabled = false;
-      el.audioBtn.style.opacity = "1";
     } else {
       el.directionHint.textContent = "Traduci in inglese";
       el.mustTypeBanner.classList.toggle("hidden", !mustTypeNow);
       el.promptIrregularList.classList.add("hidden");
-      el.audioBtn.disabled = uiPhase === "QUESTION";
-      el.audioBtn.style.opacity = uiPhase === "QUESTION" ? "0.4" : "1";
     }
 
     if (uiPhase === "QUESTION") {
@@ -526,7 +469,7 @@
     }
   }
 
-  function showReveal({ tone, tag, answerText, attemptText = "", notesText = "", irregular = [], showAudio = false, nextLabel = "Prossima parola →" }) {
+  function showReveal({ tone, tag, answerText, attemptText = "", notesText = "", irregular = [], nextLabel = "Prossima parola →" }) {
     el.revealBox.className = `reveal-box state-${tone}`;
     el.revealTag.textContent = tag;
     el.revealAnswer.textContent = answerText;
@@ -546,7 +489,6 @@
     }
 
     renderIrregularChips(el.revealIrregularList, irregular);
-    el.revealAudioBtn.classList.toggle("hidden", !showAudio);
     el.btnNextCard.textContent = nextLabel;
     el.revealBox.classList.remove("hidden");
   }
@@ -574,7 +516,6 @@
       answerText: card.answer,
       notesText: word.notes,
       irregular: word.irregular,
-      showAudio: true,
       nextLabel: "Prossima parola →"
     });
   });
@@ -596,7 +537,6 @@
       answerText: card.answer,
       notesText: word.notes,
       irregular: word.irregular,
-      showAudio: true,
       nextLabel: "Ho letto, riproponimela dopo →"
     });
   });
@@ -645,7 +585,6 @@
         answerText: card.answer,
         notesText: word.notes,
         irregular: word.irregular,
-        showAudio: true,
         nextLabel: "Prossima parola →"
       });
     } else {
@@ -664,7 +603,6 @@
         attemptText: `Hai scritto: "${el.englishInput.value.trim()}"`,
         notesText: word.notes,
         irregular: word.irregular,
-        showAudio: true,
         nextLabel: "Ho capito, riprovo dopo →"
       });
     }
@@ -689,7 +627,6 @@
       answerText: card.answer,
       notesText: word.notes,
       irregular: word.irregular,
-      showAudio: true,
       nextLabel: "Memorizzato, la scriverò dopo →"
     });
   });
@@ -711,7 +648,6 @@
       answerText: card.answer,
       notesText: word.notes,
       irregular: word.irregular,
-      showAudio: true,
       nextLabel: "Ho letto, riproponimela dopo →"
     });
   });
@@ -733,7 +669,6 @@
       answerText: card.answer,
       notesText: word.notes,
       irregular: word.irregular,
-      showAudio: true,
       nextLabel: "Ok, riprovo più tardi →"
     });
   });
@@ -750,21 +685,6 @@
     uiPhase = "QUESTION";
     saveState();
     render();
-  });
-
-  // Audio buttons
-  el.audioBtn.addEventListener("click", () => {
-    const bucket = ensureBucket(getActiveBucketKey());
-    const word = getWordById(bucket.queue[0]);
-    if (!word) return;
-    speakEnglish(getEffectiveCard(word).englishText);
-  });
-
-  el.revealAudioBtn.addEventListener("click", () => {
-    const bucket = ensureBucket(getActiveBucketKey());
-    const word = getWordById(bucket.queue[0]);
-    if (!word) return;
-    speakEnglish(getEffectiveCard(word).englishText);
   });
 
   // Sunday switches
@@ -929,108 +849,12 @@
     render();
   });
 
-  // Settings Modal
-  function openSettings() {
-    el.modeDefaultBtn.classList.toggle("active", state.directionMode === "default");
-    el.modeForceWriteBtn.classList.toggle("active", state.directionMode === "force_it_en");
-
-    const completedDays = [1, 2, 3, 4, 5, 6].filter((d) => {
-      const b = state.days[String(d)];
-      return b && b.learnedIds.length >= b.sessionTotal && b.sessionTotal > 0;
-    }).length;
-    const uniqueLearned = new Set();
-    [1, 2, 3, 4, 5, 6].forEach((d) => {
-      const b = state.days[String(d)];
-      if (b) b.learnedIds.forEach((id) => uniqueLearned.add(id));
-    });
-    const totalActive = getActiveWords().length;
-    const pendingTomorrow = (state.customWords || []).filter((w) => !isWordActiveToday(w)).length;
-    el.weeklyStatsText.textContent =
-      `Giorni completati Lun–Sab: ${completedDays} / 6 · Parole imparate: ${uniqueLearned.size} / ${totalActive}` +
-      (pendingTomorrow > 0 ? ` · Nuove da domani: ${pendingTomorrow}` : "");
-    el.settingsModal.classList.remove("hidden");
-  }
-
-  el.settingsBtn.addEventListener("click", openSettings);
-  el.closeSettingsBtn.addEventListener("click", () => el.settingsModal.classList.add("hidden"));
-  el.settingsModal.addEventListener("click", (e) => {
-    if (e.target === el.settingsModal) el.settingsModal.classList.add("hidden");
-  });
-
-  el.modeDefaultBtn.addEventListener("click", () => {
-    state.directionMode = "default";
-    uiPhase = "QUESTION";
-    saveState();
-    openSettings();
-    render();
-  });
-
-  el.modeForceWriteBtn.addEventListener("click", () => {
-    state.directionMode = "force_it_en";
-    uiPhase = "QUESTION";
-    saveState();
-    openSettings();
-    render();
-  });
-
-  el.exportBackupBtn.addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `word-learning-backup-${getLocalDateKey()}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  });
-
-  el.importBackupBtn.addEventListener("click", () => el.importBackupInput.click());
-  el.importBackupInput.addEventListener("change", (evt) => {
-    const file = evt.target.files && evt.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const imported = JSON.parse(String(reader.result || "{}"));
-        if (imported && typeof imported === "object" && imported.days) {
-          state = { ...loadState(), ...imported };
-          uiPhase = "QUESTION";
-          saveState();
-          openSettings();
-          render();
-        }
-      } catch {
-        // Ignore invalid JSON file
-      }
-      el.importBackupInput.value = "";
-    };
-    reader.readAsText(file);
-  });
-
-  el.resetTodayBtn.addEventListener("click", () => {
-    const bucketKey = getActiveBucketKey();
-    delete state.days[bucketKey];
-    uiPhase = "QUESTION";
-    saveState();
-    el.settingsModal.classList.add("hidden");
-    render();
-  });
-
-  el.resetAllBtn.addEventListener("click", () => {
-    state.days = {};
-    state.stats = {};
-    uiPhase = "QUESTION";
-    saveState();
-    el.settingsModal.classList.add("hidden");
-    render();
-  });
-
   // Desktop keyboard shortcuts
   document.addEventListener("keydown", (evt) => {
-    const modalOpen = !el.addWordModal.classList.contains("hidden") || !el.settingsModal.classList.contains("hidden");
+    const modalOpen = !el.addWordModal.classList.contains("hidden");
     if (modalOpen) {
       if (evt.key === "Escape") {
         el.addWordModal.classList.add("hidden");
-        el.settingsModal.classList.add("hidden");
       }
       return;
     }

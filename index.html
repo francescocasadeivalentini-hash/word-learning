@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./styles.css?v=4" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
 </head>
 <body>
   <div class="app-shell">
@@ -26,12 +26,6 @@
         <div class="header-actions">
           <button class="icon-btn icon-btn-add" id="addWordBtn" type="button" title="Aggiungi nuova parola" aria-label="Aggiungi parola">
             +
-          </button>
-          <button class="icon-btn" id="audioBtn" type="button" title="Ascolta pronuncia inglese" aria-label="Ascolta pronuncia inglese">
-            🔊
-          </button>
-          <button class="icon-btn" id="settingsBtn" type="button" title="Impostazioni e guida" aria-label="Impostazioni">
-            ⚙️
           </button>
         </div>
       </div>
@@ -73,7 +67,6 @@
         <div class="reveal-box hidden" id="revealBox">
           <div class="reveal-header">
             <span class="reveal-tag" id="revealTag">Significato</span>
-            <button class="mini-audio-btn hidden" id="revealAudioBtn" type="button" aria-label="Pronuncia inglese">🔊 Ascolta</button>
           </div>
           <p class="reveal-answer" id="revealAnswer"></p>
           <p class="reveal-attempt hidden" id="revealAttempt"></p>
@@ -238,62 +231,7 @@
     </div>
   </div>
 
-  <!-- Modale Impostazioni & Guida iPhone -->
-  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <h2 id="settingsTitle">Word Learning — Impostazioni</h2>
-        <button class="icon-btn" id="closeSettingsBtn" type="button" aria-label="Chiudi">✕</button>
-      </div>
-
-      <div class="modal-body">
-        <div class="setting-block">
-          <h3>Modalità carte</h3>
-          <p class="setting-desc">
-            Di default segue gli appunti: inglese (2 tasti) e italiano (3 opzioni). Puoi anche forzare tutto in modalità "Scrivi in inglese".
-          </p>
-          <div class="segmented-control">
-            <button type="button" class="seg-btn active" id="modeDefaultBtn">Come da appunti</button>
-            <button type="button" class="seg-btn" id="modeForceWriteBtn">Tutto IT → EN (Scrivi)</button>
-          </div>
-        </div>
-
-        <div class="setting-block">
-          <h3>Installa su iPhone 13 Pro</h3>
-          <ol class="guide-list">
-            <li>Apri questa pagina in <strong>Safari</strong> su iPhone.</li>
-            <li>Tocca il tasto <strong>Condividi</strong> (quadrato con freccia verso l'alto) in basso.</li>
-            <li>Scegli <strong>"Aggiungi alla schermata Home"</strong> e premi <strong>Aggiungi</strong>.</li>
-            <li>Aprila dall'icona <strong>Word Learning</strong>: andrà a tutto schermo anche offline.</li>
-          </ol>
-        </div>
-
-        <div class="setting-block">
-          <h3>Scorciatoie da tastiera (PC)</h3>
-          <p class="setting-desc">
-            Sul computer puoi usare i tasti <code>1</code>, <code>2</code>, <code>3</code> per scegliere le opzioni e <code>Invio</code> per passare alla parola successiva.
-          </p>
-        </div>
-
-        <div class="setting-block">
-          <h3>Riepilogo settimana</h3>
-          <p class="setting-desc" id="weeklyStatsText"></p>
-        </div>
-
-        <div class="setting-block setting-actions">
-          <div class="backup-row">
-            <button class="btn btn-secondary" id="exportBackupBtn" type="button">Esporta backup JSON</button>
-            <button class="btn btn-secondary" id="importBackupBtn" type="button">Importa backup</button>
-            <input class="hidden" id="importBackupInput" type="file" accept="application/json,.json" />
-          </div>
-          <button class="btn btn-secondary" id="resetTodayBtn" type="button">Azzera giorno corrente</button>
-          <button class="btn btn-danger-soft" id="resetAllBtn" type="button">Azzera tutti i progressi</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script src="./words.js?v=4"></script>
-  <script src="./app.js?v=4"></script>
+  <script src="./words.js?v=5"></script>
+  <script src="./app.js?v=5"></script>
 </body>
 </html>
