@@ -1,10 +1,10 @@
-const CACHE_NAME = "word-learning-v5";
+const CACHE_NAME = "word-learning-v6";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=5",
-  "./app.js?v=5",
-  "./words.js?v=5",
+  "./styles.css?v=6",
+  "./app.js?v=6",
+  "./words.js?v=6",
   "./manifest.json",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",
@@ -17,7 +17,7 @@ self.addEventListener("install", (event) => {
       Promise.all(
         ASSETS.map((url) =>
           fetch(new Request(url, { cache: "reload" })).then((res) => {
-            if (res && res.status === 200) {
+            if (res && res.ok) {
               return cache.put(url, res);
             }
           })
@@ -37,14 +37,17 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// Network-first bypassing stale HTTP max-age cache when online,
-// with offline fallback to Cache Storage on iPhone.
+// Network-first strictly for same-origin GET requests, bypassing stale HTTP cache
+// when online, with offline fallback to Cache Storage on iPhone.
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const reqUrl = new URL(event.request.url);
+  if (reqUrl.origin !== self.location.origin) return;
+
   event.respondWith(
     fetch(event.request, { cache: "no-cache" })
       .then((response) => {
-        if (response && response.status === 200 && response.type === "basic") {
+        if (response && response.ok && response.type === "basic") {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
         }

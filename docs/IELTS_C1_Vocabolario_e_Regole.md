@@ -687,7 +687,7 @@
 
 #### 7. Preposizioni fisse, Sport, Trasporti & Errori classici degli italiani
 * **Tempo:** **`AT`** (orari, `at night`, `at midday`, `at the weekend` UK), **`ON`** (giorni e date con ordinali: *on Tuesday*, *on the 2nd*), **`IN`** (mesi, anni, stagioni *in summer*, decenni *in the 1990s*, `in the morning/afternoon/evening`), `mid August` *(non ~~half of August~~)*.
-* **Luogo & Trasporti:** `IN` (dentro un perimetro: *in the office, in the gym, in the countryside / in the green*) vs `AT` (punto/funzione: *at the office, at my house, sit at a desk, study at Politecnico*). Mezzi: **`by car/bus/train/bike`** MA **`on foot`** (MAI ~~by walk~~); posizione fisica: **`on`** *a bus/train/boat/bike* vs **`in`** *a car/taxi*.
+* **Luogo & Trasporti:** `IN` (dentro un perimetro: *in the office, in the gym, in the countryside / in the green*) vs `AT` (punto/funzione: *at the office, at my house, sit at a desk, study at university*). Mezzi: **`by car/bus/train/bike`** MA **`on foot`** (MAI ~~by walk~~); posizione fisica: **`on`** *a bus/train/boat/bike* vs **`in`** *a car/taxi*.
 * **Sport & Attività:** **`play`** + sport con palla (*play tennis*), **`do`** + palestra/discipline (*do yoga, do pilates, do an activity*), **`go`** + `-ing` (*go climbing, go running, go skiing*).
 * **Preposizioni fisse importanti:** **`on`** *social media / Instagram / TikTok / Facebook*, `depend ON`, `similar TO`, `agree WITH`, `afraid OF`, `think OF / ABOUT`, `believe IN` *(senza `on`)*, `regulated BY`, `a book BY [author]`.
 * **Errori italiani da evitare:**

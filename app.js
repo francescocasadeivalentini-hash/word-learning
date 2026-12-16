@@ -14,6 +14,16 @@
   ];
 
   const BASE_WORDS = Array.isArray(window.IELTS_WORDS) ? window.IELTS_WORDS : [];
+  const ALLOWED_CATEGORIES = new Set([
+    "Connettivi e Avverbi",
+    "Verbi e Phrasal Verbs",
+    "Sostantivi",
+    "Aggettivi"
+  ]);
+  const VALID_BUCKET_KEYS = new Set(["1", "2", "3", "4", "5", "6", "7_top50", "7_all334"]);
+  const MAX_WORD_LEN = 120;
+  const MAX_NOTES_LEN = 240;
+  const DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
 
   const el = {
     dailyCounter: document.getElementById("dailyCounter"),
@@ -79,6 +89,13 @@
   let uiPhase = "QUESTION"; // "QUESTION" | "REVEALED"
   let lastActionUndoableId = null;
   let newWordDirection = "EN_IT";
+  let wordIndexCache = null;
+
+  function rebuildWordIndex() {
+    wordIndexCache = new Map();
+    BASE_WORDS.forEach((w) => wordIndexCache.set(w.id, w));
+    (state.customWords || []).forEach((w) => wordIndexCache.set(w.id, w));
+  }
 
   function getLocalDateKey(dateObj = new Date()) {
     const y = dateObj.getFullYear();
@@ -97,7 +114,8 @@
   }
 
   function getWordById(id) {
-    return getAllWords().find((w) => w.id === id) || null;
+    if (!wordIndexCache) rebuildWordIndex();
+    return wordIndexCache.get(id) || null;
   }
 
   function isWordActiveToday(word, todayKey = getLocalDateKey()) {
@@ -203,16 +221,61 @@
     return activeWords.filter((w) => w.dayGroup === dayNum).map((w) => w.id);
   }
 
+  function uniqueIntList(arr) {
+    if (!Array.isArray(arr)) return [];
+    const seen = new Set();
+    const out = [];
+    for (const v of arr) {
+      if (Number.isInteger(v) && v > 0 && !seen.has(v)) {
+        seen.add(v);
+        out.push(v);
+      }
+    }
+    return out;
+  }
+
+  function sanitizeCustomWord(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    const id = Number(raw.id);
+    const dayGroup = Number(raw.dayGroup);
+    if (!Number.isInteger(id) || id < 10000) return null;
+    if (!Number.isInteger(dayGroup) || dayGroup < 1 || dayGroup > 6) return null;
+
+    const direction = raw.direction === "IT_EN" ? "IT_EN" : "EN_IT";
+    const category = ALLOWED_CATEGORIES.has(raw.category) ? raw.category : "Sostantivi";
+    const prompt = String(raw.prompt || "").trim().slice(0, MAX_WORD_LEN);
+    const answer = String(raw.answer || "").trim().slice(0, MAX_WORD_LEN);
+    if (!prompt || !answer) return null;
+
+    const enSource = direction === "EN_IT" ? prompt : answer;
+    const addedDate = DATE_KEY_RE.test(String(raw.addedDate || "")) ? String(raw.addedDate) : getLocalDateKey();
+    const notes = String(raw.notes || "").trim().slice(0, MAX_NOTES_LEN);
+
+    return {
+      id,
+      isCustom: true,
+      addedDate,
+      dayGroup,
+      catCode: category.startsWith("Verbi") ? "B" : category.startsWith("Sostantivi") ? "C" : category.startsWith("Aggettivi") ? "D" : "A",
+      category,
+      direction,
+      prompt,
+      answer,
+      acceptedEnglish: expandEnglishVariants(enSource),
+      notes,
+      irregular: []
+    };
+  }
+
   function syncBucketWithActiveWords(bucketKey, bucket) {
     const activeWords = getActiveWords();
     const activeIdSet = new Set(activeWords.map((w) => w.id));
 
     if (bucketKey === "7_top50") {
-      // Remove deleted custom words if any
-      bucket.queue = bucket.queue.filter((id) => activeIdSet.has(id));
-      bucket.learnedIds = bucket.learnedIds.filter((id) => activeIdSet.has(id));
-      bucket.mustTypeIds = bucket.mustTypeIds.filter((id) => activeIdSet.has(id));
-      bucket.wrongThisSessionIds = bucket.wrongThisSessionIds.filter((id) => activeIdSet.has(id));
+      bucket.queue = uniqueIntList(bucket.queue).filter((id) => activeIdSet.has(id));
+      bucket.learnedIds = uniqueIntList(bucket.learnedIds).filter((id) => activeIdSet.has(id));
+      bucket.mustTypeIds = uniqueIntList(bucket.mustTypeIds).filter((id) => activeIdSet.has(id));
+      bucket.wrongThisSessionIds = uniqueIntList(bucket.wrongThisSessionIds).filter((id) => activeIdSet.has(id));
       bucket.sessionTotal = bucket.queue.length + bucket.learnedIds.length;
       return;
     }
@@ -222,10 +285,15 @@
       : activeWords.filter((w) => w.dayGroup === Number(bucketKey)).map((w) => w.id);
     const expectedSet = new Set(expectedIds);
 
-    bucket.queue = bucket.queue.filter((id) => expectedSet.has(id));
-    bucket.learnedIds = bucket.learnedIds.filter((id) => expectedSet.has(id));
-    bucket.mustTypeIds = bucket.mustTypeIds.filter((id) => expectedSet.has(id));
-    bucket.wrongThisSessionIds = bucket.wrongThisSessionIds.filter((id) => expectedSet.has(id));
+    const learnedSet = new Set();
+    bucket.learnedIds = uniqueIntList(bucket.learnedIds).filter((id) => {
+      if (!expectedSet.has(id)) return false;
+      learnedSet.add(id);
+      return true;
+    });
+    bucket.queue = uniqueIntList(bucket.queue).filter((id) => expectedSet.has(id) && !learnedSet.has(id));
+    bucket.mustTypeIds = uniqueIntList(bucket.mustTypeIds).filter((id) => expectedSet.has(id) && !learnedSet.has(id));
+    bucket.wrongThisSessionIds = uniqueIntList(bucket.wrongThisSessionIds).filter((id) => expectedSet.has(id));
 
     const knownInBucket = new Set([...bucket.queue, ...bucket.learnedIds]);
     expectedIds.forEach((id) => {
@@ -257,7 +325,6 @@
     const defaultState = {
       activeDay: getTodayWeekdayNumber(),
       sundayMode: "top50",
-      directionMode: "default",
       customWords: [],
       nextCustomId: 10001,
       days: {},
@@ -268,14 +335,63 @@
       const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
       if (!raw) return defaultState;
       const parsed = JSON.parse(raw);
-      return {
-        ...defaultState,
-        ...parsed,
-        customWords: Array.isArray(parsed.customWords) ? parsed.customWords : [],
-        nextCustomId: parsed.nextCustomId || 10001,
-        days: parsed.days || {},
-        stats: parsed.stats || {}
-      };
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return defaultState;
+
+      const activeDay = Number.isInteger(parsed.activeDay) && parsed.activeDay >= 1 && parsed.activeDay <= 7
+        ? parsed.activeDay
+        : getTodayWeekdayNumber();
+      const sundayMode = parsed.sundayMode === "all334" ? "all334" : "top50";
+
+      const customWords = [];
+      let maxCustomId = 10000;
+      if (Array.isArray(parsed.customWords)) {
+        for (const item of parsed.customWords) {
+          const clean = sanitizeCustomWord(item);
+          if (clean) {
+            customWords.push(clean);
+            if (clean.id > maxCustomId) maxCustomId = clean.id;
+          }
+        }
+      }
+
+      const nextCustomId = Number.isInteger(parsed.nextCustomId) && parsed.nextCustomId > maxCustomId
+        ? parsed.nextCustomId
+        : maxCustomId + 1;
+
+      const days = {};
+      if (parsed.days && typeof parsed.days === "object" && !Array.isArray(parsed.days)) {
+        for (const key of Object.keys(parsed.days)) {
+          if (!VALID_BUCKET_KEYS.has(key)) continue;
+          const b = parsed.days[key];
+          if (!b || typeof b !== "object" || Array.isArray(b)) continue;
+          const queue = uniqueIntList(b.queue);
+          const learnedIds = uniqueIntList(b.learnedIds);
+          days[key] = {
+            queue,
+            learnedIds,
+            mustTypeIds: uniqueIntList(b.mustTypeIds),
+            wrongThisSessionIds: uniqueIntList(b.wrongThisSessionIds),
+            sessionTotal: Number.isInteger(b.sessionTotal) && b.sessionTotal >= 0
+              ? b.sessionTotal
+              : queue.length + learnedIds.length
+          };
+        }
+      }
+
+      const stats = {};
+      if (parsed.stats && typeof parsed.stats === "object" && !Array.isArray(parsed.stats)) {
+        for (const key of Object.keys(parsed.stats)) {
+          if (!/^\d+$/.test(key)) continue;
+          const entry = parsed.stats[key];
+          if (!entry || typeof entry !== "object" || Array.isArray(entry)) continue;
+          stats[key] = {
+            timesWrong: Number.isInteger(entry.timesWrong) && entry.timesWrong >= 0 ? entry.timesWrong : 0,
+            timesLearned: Number.isInteger(entry.timesLearned) && entry.timesLearned >= 0 ? entry.timesLearned : 0
+          };
+        }
+      }
+
+      return { activeDay, sundayMode, customWords, nextCustomId, days, stats };
     } catch {
       return defaultState;
     }
@@ -325,7 +441,7 @@
   }
 
   function renderIrregularChips(container, irregularList) {
-    container.innerHTML = "";
+    container.replaceChildren();
     if (!irregularList || irregularList.length === 0) {
       container.classList.add("hidden");
       return;
@@ -340,7 +456,7 @@
   }
 
   function renderDayTabs() {
-    el.dayTabs.innerHTML = "";
+    el.dayTabs.replaceChildren();
     const activeWords = getActiveWords();
     DAY_LABELS.forEach(({ day, short }) => {
       const btn = document.createElement("button");
@@ -359,7 +475,13 @@
       if (day === state.activeDay) btn.classList.add("active");
       if (isDone) btn.classList.add("done");
 
-      btn.innerHTML = `<span>${short}</span><span class="day-sub">${isDone ? "✓" : countLabel}</span>`;
+      const spanShort = document.createElement("span");
+      spanShort.textContent = short;
+      const spanSub = document.createElement("span");
+      spanSub.className = "day-sub";
+      spanSub.textContent = isDone ? "✓" : countLabel;
+      btn.append(spanShort, spanSub);
+
       btn.addEventListener("click", () => {
         state.activeDay = day;
         uiPhase = "QUESTION";
@@ -402,16 +524,22 @@
       el.completeSubtitle.textContent = `Hai imparato tutte le ${totalCount} parole previste per questa sessione.`;
 
       const mistakesCount = bucket.wrongThisSessionIds.length;
-      el.completeStats.innerHTML = `
-        <div class="stat-box">
-          <span class="stat-value">${learnedCount} / ${totalCount}</span>
-          <span class="stat-label">Parole imparate</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-value">${mistakesCount}</span>
-          <span class="stat-label">Da ripassare con cura</span>
-        </div>
-      `;
+      el.completeStats.replaceChildren();
+      [
+        { value: `${learnedCount} / ${totalCount}`, label: "Parole imparate" },
+        { value: String(mistakesCount), label: "Da ripassare con cura" }
+      ].forEach(({ value, label }) => {
+        const box = document.createElement("div");
+        box.className = "stat-box";
+        const valSpan = document.createElement("span");
+        valSpan.className = "stat-value";
+        valSpan.textContent = value;
+        const lblSpan = document.createElement("span");
+        lblSpan.className = "stat-label";
+        lblSpan.textContent = label;
+        box.append(valSpan, lblSpan);
+        el.completeStats.appendChild(box);
+      });
       el.repeatHardBtn.classList.toggle("hidden", mistakesCount === 0);
       return;
     }
@@ -739,7 +867,7 @@
   function renderCustomWordsList() {
     const custom = [...(state.customWords || [])].reverse();
     el.customWordsCount.textContent = String(custom.length);
-    el.customWordsList.innerHTML = "";
+    el.customWordsList.replaceChildren();
 
     if (custom.length === 0) {
       const p = document.createElement("p");
@@ -755,26 +883,39 @@
       row.className = "custom-word-item";
       const dayShort = DAY_LABELS.find((d) => d.day === w.dayGroup)?.short || "";
       const activeText = isWordActiveToday(w, todayKey) ? "Attiva" : "Attiva da domani";
-      const pairText = w.direction === "EN_IT" ? `${w.prompt} → ${w.answer}` : `${w.prompt} → ${w.answer}`;
+      const pairText = `${w.prompt} → ${w.answer}`;
 
-      row.innerHTML = `
-        <div class="custom-word-info">
-          <span class="custom-word-title"></span>
-          <span class="custom-word-meta"></span>
-        </div>
-        <button class="delete-custom-btn" type="button" title="Elimina parola" aria-label="Elimina parola">🗑️</button>
-      `;
-      row.querySelector(".custom-word-title").textContent = pairText;
-      row.querySelector(".custom-word-meta").textContent = `${dayShort} · ${w.category} · ${activeText}`;
-      row.querySelector(".delete-custom-btn").addEventListener("click", () => {
+      const infoDiv = document.createElement("div");
+      infoDiv.className = "custom-word-info";
+
+      const titleSpan = document.createElement("span");
+      titleSpan.className = "custom-word-title";
+      titleSpan.textContent = pairText;
+
+      const metaSpan = document.createElement("span");
+      metaSpan.className = "custom-word-meta";
+      metaSpan.textContent = `${dayShort} · ${w.category} · ${activeText}`;
+
+      infoDiv.append(titleSpan, metaSpan);
+
+      const delBtn = document.createElement("button");
+      delBtn.className = "delete-custom-btn";
+      delBtn.type = "button";
+      delBtn.title = "Elimina parola";
+      delBtn.setAttribute("aria-label", "Elimina parola");
+      delBtn.textContent = "🗑️";
+      delBtn.addEventListener("click", () => {
         deleteCustomWord(w.id);
       });
+
+      row.append(infoDiv, delBtn);
       el.customWordsList.appendChild(row);
     });
   }
 
   function deleteCustomWord(wordId) {
     state.customWords = (state.customWords || []).filter((w) => w.id !== wordId);
+    rebuildWordIndex();
     Object.keys(state.days).forEach((key) => {
       syncBucketWithActiveWords(key, state.days[key]);
     });
@@ -807,10 +948,11 @@
 
   el.addWordForm.addEventListener("submit", (evt) => {
     evt.preventDefault();
-    const enVal = el.newWordEn.value.trim();
-    const itVal = el.newWordIt.value.trim();
-    const catVal = el.newWordCat.value;
-    const notesVal = el.newWordNotes.value.trim();
+    const enVal = el.newWordEn.value.trim().slice(0, MAX_WORD_LEN);
+    const itVal = el.newWordIt.value.trim().slice(0, MAX_WORD_LEN);
+    const catVal = ALLOWED_CATEGORIES.has(el.newWordCat.value) ? el.newWordCat.value : "Sostantivi";
+    const notesVal = el.newWordNotes.value.trim().slice(0, MAX_NOTES_LEN);
+    const safeDir = newWordDirection === "IT_EN" ? "IT_EN" : "EN_IT";
 
     if (!enVal || !itVal) return;
 
@@ -826,15 +968,16 @@
       dayGroup,
       catCode: catVal.startsWith("Verbi") ? "B" : catVal.startsWith("Sostantivi") ? "C" : catVal.startsWith("Aggettivi") ? "D" : "A",
       category: catVal,
-      direction: newWordDirection,
-      prompt: newWordDirection === "EN_IT" ? enVal : itVal,
-      answer: newWordDirection === "EN_IT" ? itVal : enVal,
+      direction: safeDir,
+      prompt: safeDir === "EN_IT" ? enVal : itVal,
+      answer: safeDir === "EN_IT" ? itVal : enVal,
       acceptedEnglish: expandEnglishVariants(enVal),
       notes: notesVal,
       irregular: []
     };
 
     state.customWords.push(newEntry);
+    rebuildWordIndex();
     saveState();
 
     const dayFull = DAY_LABELS.find((d) => d.day === dayGroup)?.full || `Giorno ${dayGroup}`;

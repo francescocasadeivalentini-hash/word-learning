@@ -7,11 +7,13 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Word Learning" />
   <meta name="theme-color" content="#0b1020" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <title>Word Learning</title>
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./styles.css?v=5" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
 </head>
 <body>
   <div class="app-shell">
@@ -112,6 +114,7 @@
               class="text-input"
               type="text"
               placeholder="Scrivi in inglese..."
+              maxlength="120"
               autocapitalize="none"
               autocorrect="off"
               spellcheck="false"
@@ -178,6 +181,7 @@
               class="text-input"
               type="text"
               placeholder="es. to foster / resilience"
+              maxlength="120"
               autocapitalize="none"
               autocorrect="off"
               spellcheck="false"
@@ -192,6 +196,7 @@
               class="text-input"
               type="text"
               placeholder="es. promuovere / resilienza"
+              maxlength="120"
               required
             />
           </div>
@@ -213,6 +218,7 @@
               class="text-input"
               type="text"
               placeholder="es. irregolare / formale per Task 2"
+              maxlength="240"
             />
           </div>
 
@@ -231,7 +237,7 @@
     </div>
   </div>
 
-  <script src="./words.js?v=5"></script>
-  <script src="./app.js?v=5"></script>
+  <script src="./words.js?v=6"></script>
+  <script src="./app.js?v=6"></script>
 </body>
 </html>
