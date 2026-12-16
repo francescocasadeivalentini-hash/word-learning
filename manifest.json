@@ -1,7 +1,7 @@
 {
   "name": "Word Learning",
   "short_name": "Word Learning",
-  "description": "Ripasso giornaliero delle parole essenziali IELTS C1 (Lunedì–Sabato + Domenica Ripasso Totale)",
+  "description": "Daily review of essential IELTS C1 vocabulary (Monday–Saturday + Sunday Full Review)",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

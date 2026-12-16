@@ -4,21 +4,31 @@
   const STORAGE_KEY = "word_learning_state_v1";
   const LEGACY_STORAGE_KEY = "ielts_c1_app_v1";
   const DAY_LABELS = [
-    { day: 1, short: "Lun", full: "Lunedì" },
-    { day: 2, short: "Mar", full: "Martedì" },
-    { day: 3, short: "Mer", full: "Mercoledì" },
-    { day: 4, short: "Gio", full: "Giovedì" },
-    { day: 5, short: "Ven", full: "Venerdì" },
-    { day: 6, short: "Sab", full: "Sabato" },
-    { day: 7, short: "Dom", full: "Domenica" }
+    { day: 1, short: "Mon", full: "Monday" },
+    { day: 2, short: "Tue", full: "Tuesday" },
+    { day: 3, short: "Wed", full: "Wednesday" },
+    { day: 4, short: "Thu", full: "Thursday" },
+    { day: 5, short: "Fri", full: "Friday" },
+    { day: 6, short: "Sat", full: "Saturday" },
+    { day: 7, short: "Sun", full: "Sunday" }
   ];
 
   const BASE_WORDS = Array.isArray(window.IELTS_WORDS) ? window.IELTS_WORDS : [];
+  const CATEGORY_ALIASES = {
+    "Connectors & Adverbs": "Connectors & Adverbs",
+    "Verbs & Phrasal Verbs": "Verbs & Phrasal Verbs",
+    "Nouns": "Nouns",
+    "Adjectives": "Adjectives",
+    "Connettivi e Avverbi": "Connectors & Adverbs",
+    "Verbi e Phrasal Verbs": "Verbs & Phrasal Verbs",
+    "Sostantivi": "Nouns",
+    "Aggettivi": "Adjectives"
+  };
   const ALLOWED_CATEGORIES = new Set([
-    "Connettivi e Avverbi",
-    "Verbi e Phrasal Verbs",
-    "Sostantivi",
-    "Aggettivi"
+    "Connectors & Adverbs",
+    "Verbs & Phrasal Verbs",
+    "Nouns",
+    "Adjectives"
   ]);
   const VALID_BUCKET_KEYS = new Set(["1", "2", "3", "4", "5", "6", "7_top50", "7_all334"]);
   const MAX_WORD_LEN = 120;
@@ -242,7 +252,7 @@
     if (!Number.isInteger(dayGroup) || dayGroup < 1 || dayGroup > 6) return null;
 
     const direction = raw.direction === "IT_EN" ? "IT_EN" : "EN_IT";
-    const category = ALLOWED_CATEGORIES.has(raw.category) ? raw.category : "Sostantivi";
+    const category = CATEGORY_ALIASES[raw.category] || "Nouns";
     const prompt = String(raw.prompt || "").trim().slice(0, MAX_WORD_LEN);
     const answer = String(raw.answer || "").trim().slice(0, MAX_WORD_LEN);
     if (!prompt || !answer) return null;
@@ -256,7 +266,7 @@
       isCustom: true,
       addedDate,
       dayGroup,
-      catCode: category.startsWith("Verbi") ? "B" : category.startsWith("Sostantivi") ? "C" : category.startsWith("Aggettivi") ? "D" : "A",
+      catCode: category.startsWith("Verbs") ? "B" : category === "Nouns" ? "C" : category === "Adjectives" ? "D" : "A",
       category,
       direction,
       prompt,
@@ -496,7 +506,7 @@
       el.sundayBar.classList.remove("hidden");
       el.sundayMode50.classList.toggle("active", state.sundayMode === "top50");
       el.sundayModeAll.classList.toggle("active", state.sundayMode === "all334");
-      el.sundayModeAll.textContent = `Ripasso Totale (${activeWords.length})`;
+      el.sundayModeAll.textContent = `Full Review (${activeWords.length})`;
     } else {
       el.sundayBar.classList.add("hidden");
     }
@@ -520,14 +530,14 @@
       el.completeSection.classList.remove("hidden");
 
       const dayName = DAY_LABELS.find((d) => d.day === state.activeDay)?.short || "";
-      el.completeTitle.textContent = `Giorno completato (${dayName})!`;
-      el.completeSubtitle.textContent = `Hai imparato tutte le ${totalCount} parole previste per questa sessione.`;
+      el.completeTitle.textContent = `Day complete (${dayName})!`;
+      el.completeSubtitle.textContent = `You've learned all ${totalCount} words scheduled for this session.`;
 
       const mistakesCount = bucket.wrongThisSessionIds.length;
       el.completeStats.replaceChildren();
       [
-        { value: `${learnedCount} / ${totalCount}`, label: "Parole imparate" },
-        { value: String(mistakesCount), label: "Da ripassare con cura" }
+        { value: `${learnedCount} / ${totalCount}`, label: "Words learned" },
+        { value: String(mistakesCount), label: "Need extra review" }
       ].forEach(({ value, label }) => {
         const box = document.createElement("div");
         box.className = "stat-box";
@@ -558,11 +568,11 @@
     el.promptWord.textContent = card.prompt;
 
     if (card.direction === "EN_IT") {
-      el.directionHint.textContent = "Cosa significa?";
+      el.directionHint.textContent = "What does it mean?";
       el.mustTypeBanner.classList.add("hidden");
       renderIrregularChips(el.promptIrregularList, word.irregular);
     } else {
-      el.directionHint.textContent = "Traduci in inglese";
+      el.directionHint.textContent = "Translate into English";
       el.mustTypeBanner.classList.toggle("hidden", !mustTypeNow);
       el.promptIrregularList.classList.add("hidden");
     }
@@ -597,7 +607,7 @@
     }
   }
 
-  function showReveal({ tone, tag, answerText, attemptText = "", notesText = "", irregular = [], nextLabel = "Prossima parola →" }) {
+  function showReveal({ tone, tag, answerText, attemptText = "", notesText = "", irregular = [], nextLabel = "Next word →" }) {
     el.revealBox.className = `reveal-box state-${tone}`;
     el.revealTag.textContent = tag;
     el.revealAnswer.textContent = answerText;
@@ -640,11 +650,11 @@
     render();
     showReveal({
       tone: "success",
-      tag: "Imparata per oggi ✓",
+      tag: "Learned for today ✓",
       answerText: card.answer,
       notesText: word.notes,
       irregular: word.irregular,
-      nextLabel: "Prossima parola →"
+      nextLabel: "Next word →"
     });
   });
 
@@ -661,11 +671,11 @@
     render();
     showReveal({
       tone: "danger",
-      tag: "Da rivedere oggi",
+      tag: "Review again today",
       answerText: card.answer,
       notesText: word.notes,
       irregular: word.irregular,
-      nextLabel: "Ho letto, riproponimela dopo →"
+      nextLabel: "Got it, ask me again later →"
     });
   });
 
@@ -709,11 +719,11 @@
       render();
       showReveal({
         tone: "success",
-        tag: "Corretto! Imparata per oggi ✓",
+        tag: "Correct! Learned for today ✓",
         answerText: card.answer,
         notesText: word.notes,
         irregular: word.irregular,
-        nextLabel: "Prossima parola →"
+        nextLabel: "Next word →"
       });
     } else {
       if (!bucket.mustTypeIds.includes(id)) {
@@ -726,12 +736,12 @@
       render();
       showReveal({
         tone: "danger",
-        tag: "Non esatto — la rivedrai oggi",
-        answerText: `Corretto: ${card.answer}`,
-        attemptText: `Hai scritto: "${el.englishInput.value.trim()}"`,
+        tag: "Not quite — you'll see it again today",
+        answerText: `Correct: ${card.answer}`,
+        attemptText: `You wrote: "${el.englishInput.value.trim()}"`,
         notesText: word.notes,
         irregular: word.irregular,
-        nextLabel: "Ho capito, riprovo dopo →"
+        nextLabel: "Got it, I'll try again later →"
       });
     }
   });
@@ -751,11 +761,11 @@
     render();
     showReveal({
       tone: "warning",
-      tag: "Per metà imparata — dopo dovrai scriverla",
+      tag: "Half-learned — you'll have to type it later",
       answerText: card.answer,
       notesText: word.notes,
       irregular: word.irregular,
-      nextLabel: "Memorizzato, la scriverò dopo →"
+      nextLabel: "Memorised, I'll type it later →"
     });
   });
 
@@ -772,11 +782,11 @@
     render();
     showReveal({
       tone: "danger",
-      tag: "Da imparare oggi",
+      tag: "To learn today",
       answerText: card.answer,
       notesText: word.notes,
       irregular: word.irregular,
-      nextLabel: "Ho letto, riproponimela dopo →"
+      nextLabel: "Got it, ask me again later →"
     });
   });
 
@@ -793,11 +803,11 @@
     render();
     showReveal({
       tone: "warning",
-      tag: "Ripassa lo spelling — dovrai riscriverla",
+      tag: "Check the spelling — you'll need to type it",
       answerText: card.answer,
       notesText: word.notes,
       irregular: word.irregular,
-      nextLabel: "Ok, riprovo più tardi →"
+      nextLabel: "Okay, I'll try again later →"
     });
   });
 
@@ -872,7 +882,7 @@
     if (custom.length === 0) {
       const p = document.createElement("p");
       p.className = "custom-word-empty";
-      p.textContent = "Non hai ancora aggiunto nuove parole.";
+      p.textContent = "You haven't added any new words yet.";
       el.customWordsList.appendChild(p);
       return;
     }
@@ -882,7 +892,7 @@
       const row = document.createElement("div");
       row.className = "custom-word-item";
       const dayShort = DAY_LABELS.find((d) => d.day === w.dayGroup)?.short || "";
-      const activeText = isWordActiveToday(w, todayKey) ? "Attiva" : "Attiva da domani";
+      const activeText = isWordActiveToday(w, todayKey) ? "Active" : "Active tomorrow";
       const pairText = `${w.prompt} → ${w.answer}`;
 
       const infoDiv = document.createElement("div");
@@ -901,8 +911,8 @@
       const delBtn = document.createElement("button");
       delBtn.className = "delete-custom-btn";
       delBtn.type = "button";
-      delBtn.title = "Elimina parola";
-      delBtn.setAttribute("aria-label", "Elimina parola");
+      delBtn.title = "Delete word";
+      delBtn.setAttribute("aria-label", "Delete word");
       delBtn.textContent = "🗑️";
       delBtn.addEventListener("click", () => {
         deleteCustomWord(w.id);
@@ -942,7 +952,7 @@
 
   el.newWordEn.addEventListener("input", () => {
     if (el.newWordEn.value.trim().toLowerCase().startsWith("to ")) {
-      el.newWordCat.value = "Verbi e Phrasal Verbs";
+      el.newWordCat.value = "Verbs & Phrasal Verbs";
     }
   });
 
@@ -950,7 +960,7 @@
     evt.preventDefault();
     const enVal = el.newWordEn.value.trim().slice(0, MAX_WORD_LEN);
     const itVal = el.newWordIt.value.trim().slice(0, MAX_WORD_LEN);
-    const catVal = ALLOWED_CATEGORIES.has(el.newWordCat.value) ? el.newWordCat.value : "Sostantivi";
+    const catVal = ALLOWED_CATEGORIES.has(el.newWordCat.value) ? el.newWordCat.value : "Nouns";
     const notesVal = el.newWordNotes.value.trim().slice(0, MAX_NOTES_LEN);
     const safeDir = newWordDirection === "IT_EN" ? "IT_EN" : "EN_IT";
 
@@ -966,7 +976,7 @@
       isCustom: true,
       addedDate: todayKey,
       dayGroup,
-      catCode: catVal.startsWith("Verbi") ? "B" : catVal.startsWith("Sostantivi") ? "C" : catVal.startsWith("Aggettivi") ? "D" : "A",
+      catCode: catVal.startsWith("Verbs") ? "B" : catVal === "Nouns" ? "C" : catVal === "Adjectives" ? "D" : "A",
       category: catVal,
       direction: safeDir,
       prompt: safeDir === "EN_IT" ? enVal : itVal,
@@ -980,13 +990,13 @@
     rebuildWordIndex();
     saveState();
 
-    const dayFull = DAY_LABELS.find((d) => d.day === dayGroup)?.full || `Giorno ${dayGroup}`;
-    el.addWordFeedback.textContent = `Aggiunta a ${dayFull} (${newTotal} parole totali) · Sarà attiva da domani!`;
+    const dayFull = DAY_LABELS.find((d) => d.day === dayGroup)?.full || `Day ${dayGroup}`;
+    el.addWordFeedback.textContent = `Added to ${dayFull} (${newTotal} words total) · Active from tomorrow!`;
     el.addWordFeedback.classList.remove("hidden");
 
     el.newWordEn.value = "";
     el.newWordIt.value = "";
-    el.newWordCat.value = "Sostantivi";
+    el.newWordCat.value = "Nouns";
     el.newWordNotes.value = "";
     renderCustomWordsList();
     render();

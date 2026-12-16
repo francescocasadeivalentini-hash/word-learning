@@ -4,7 +4,7 @@ window.IELTS_WORDS = [
   {
     "id": 1,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "because",
     "answer": "perché",
@@ -18,7 +18,7 @@ window.IELTS_WORDS = [
   {
     "id": 2,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "since",
     "answer": "poiché, dato che",
@@ -32,7 +32,7 @@ window.IELTS_WORDS = [
   {
     "id": 3,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "although / though",
     "answer": "anche se, sebbene",
@@ -52,7 +52,7 @@ window.IELTS_WORDS = [
   {
     "id": 4,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "despite / in spite of (the fact that)",
     "answer": "nonostante",
@@ -76,7 +76,7 @@ window.IELTS_WORDS = [
   {
     "id": 5,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "however / nevertheless",
     "answer": "tuttavia, ciononostante",
@@ -96,7 +96,7 @@ window.IELTS_WORDS = [
   {
     "id": 6,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "therefore / consequently",
     "answer": "perciò, di conseguenza",
@@ -116,7 +116,7 @@ window.IELTS_WORDS = [
   {
     "id": 7,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "moreover / in addition / in addition to that / as well as this",
     "answer": "inoltre, oltre a ciò, per di più",
@@ -138,7 +138,7 @@ window.IELTS_WORDS = [
   {
     "id": 8,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "by contrast",
     "answer": "per contrasto, al contrario",
@@ -152,7 +152,7 @@ window.IELTS_WORDS = [
   {
     "id": 9,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "whereas / while",
     "answer": "mentre",
@@ -172,7 +172,7 @@ window.IELTS_WORDS = [
   {
     "id": 10,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "instead",
     "answer": "invece (instead of + sostantivo/-ing)",
@@ -186,7 +186,7 @@ window.IELTS_WORDS = [
   {
     "id": 11,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "otherwise",
     "answer": "altrimenti",
@@ -200,7 +200,7 @@ window.IELTS_WORDS = [
   {
     "id": 12,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "unless",
     "answer": "a meno che, salvo che",
@@ -214,7 +214,7 @@ window.IELTS_WORDS = [
   {
     "id": 13,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "until",
     "answer": "fino a quando",
@@ -228,7 +228,7 @@ window.IELTS_WORDS = [
   {
     "id": 14,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "even if",
     "answer": "anche se",
@@ -242,7 +242,7 @@ window.IELTS_WORDS = [
   {
     "id": 15,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "so that",
     "answer": "affinché, in modo che",
@@ -256,7 +256,7 @@ window.IELTS_WORDS = [
   {
     "id": 16,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "as a consequence",
     "answer": "di conseguenza",
@@ -270,7 +270,7 @@ window.IELTS_WORDS = [
   {
     "id": 17,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "which is why",
     "answer": "che è il motivo per cui",
@@ -284,7 +284,7 @@ window.IELTS_WORDS = [
   {
     "id": 18,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "as well as",
     "answer": "così come, oltre a",
@@ -298,7 +298,7 @@ window.IELTS_WORDS = [
   {
     "id": 19,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "in comparison to",
     "answer": "rispetto a, in confronto a",
@@ -312,7 +312,7 @@ window.IELTS_WORDS = [
   {
     "id": 20,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "overall / as a whole",
     "answer": "complessivamente / nel suo complesso",
@@ -332,7 +332,7 @@ window.IELTS_WORDS = [
   {
     "id": 21,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "throughout",
     "answer": "per tutto, in ogni parte di",
@@ -346,7 +346,7 @@ window.IELTS_WORDS = [
   {
     "id": 22,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "within",
     "answer": "entro, all'interno di",
@@ -360,7 +360,7 @@ window.IELTS_WORDS = [
   {
     "id": 23,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "beyond / above / below / beneath",
     "answer": "al di là / al di sopra / al di sotto / sotto",
@@ -382,7 +382,7 @@ window.IELTS_WORDS = [
   {
     "id": 24,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "nearly",
     "answer": "quasi",
@@ -396,7 +396,7 @@ window.IELTS_WORDS = [
   {
     "id": 25,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "at least",
     "answer": "almeno",
@@ -416,7 +416,7 @@ window.IELTS_WORDS = [
   {
     "id": 26,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "at the beginning",
     "answer": "all'inizio",
@@ -430,7 +430,7 @@ window.IELTS_WORDS = [
   {
     "id": 27,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "at the end",
     "answer": "alla fine",
@@ -444,7 +444,7 @@ window.IELTS_WORDS = [
   {
     "id": 28,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "at the same time",
     "answer": "allo stesso tempo",
@@ -458,7 +458,7 @@ window.IELTS_WORDS = [
   {
     "id": 29,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "currently",
     "answer": "attualmente",
@@ -472,7 +472,7 @@ window.IELTS_WORDS = [
   {
     "id": 30,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "recently / lately",
     "answer": "recentemente, ultimamente",
@@ -492,7 +492,7 @@ window.IELTS_WORDS = [
   {
     "id": 31,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "so far",
     "answer": "finora",
@@ -506,7 +506,7 @@ window.IELTS_WORDS = [
   {
     "id": 32,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "nowadays",
     "answer": "oggigiorno",
@@ -520,7 +520,7 @@ window.IELTS_WORDS = [
   {
     "id": 33,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "formerly",
     "answer": "in passato, precedentemente",
@@ -534,7 +534,7 @@ window.IELTS_WORDS = [
   {
     "id": 34,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "afterward (o afterwards)",
     "answer": "dopo, in seguito",
@@ -548,7 +548,7 @@ window.IELTS_WORDS = [
   {
     "id": 35,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "once / twice / three times",
     "answer": "una volta / due volte / tre volte",
@@ -569,7 +569,7 @@ window.IELTS_WORDS = [
   {
     "id": 36,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "perhaps",
     "answer": "forse",
@@ -583,7 +583,7 @@ window.IELTS_WORDS = [
   {
     "id": 37,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "probably / definitely / certainly",
     "answer": "probabilmente / decisamente / certamente",
@@ -604,7 +604,7 @@ window.IELTS_WORDS = [
   {
     "id": 38,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "especially / particularly",
     "answer": "specialmente, in particolare",
@@ -624,7 +624,7 @@ window.IELTS_WORDS = [
   {
     "id": 39,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "properly",
     "answer": "correttamente, adeguatamente",
@@ -638,7 +638,7 @@ window.IELTS_WORDS = [
   {
     "id": 40,
     "catCode": "A",
-    "category": "Connettivi e Avverbi",
+    "category": "Connectors & Adverbs",
     "direction": "EN_IT",
     "prompt": "outright",
     "answer": "completamente, del tutto (o immediatamente)",
@@ -652,7 +652,7 @@ window.IELTS_WORDS = [
   {
     "id": 41,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to seem",
     "answer": "sembrare, dare l'impressione",
@@ -667,7 +667,7 @@ window.IELTS_WORDS = [
   {
     "id": 42,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to become",
     "answer": "diventare",
@@ -688,7 +688,7 @@ window.IELTS_WORDS = [
   {
     "id": 43,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to mean",
     "answer": "significare, intendere",
@@ -709,7 +709,7 @@ window.IELTS_WORDS = [
   {
     "id": 44,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to believe",
     "answer": "credere",
@@ -724,7 +724,7 @@ window.IELTS_WORDS = [
   {
     "id": 45,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to choose",
     "answer": "scegliere",
@@ -745,7 +745,7 @@ window.IELTS_WORDS = [
   {
     "id": 46,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to know",
     "answer": "sapere, conoscere",
@@ -766,7 +766,7 @@ window.IELTS_WORDS = [
   {
     "id": 47,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to feel",
     "answer": "sentire, provare",
@@ -787,7 +787,7 @@ window.IELTS_WORDS = [
   {
     "id": 48,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to grow",
     "answer": "crescere (intransitivo), coltivare",
@@ -808,7 +808,7 @@ window.IELTS_WORDS = [
   {
     "id": 49,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to raise",
     "answer": "crescere/educare (esseri umani), alzare, raccogliere (fondi)",
@@ -823,7 +823,7 @@ window.IELTS_WORDS = [
   {
     "id": 50,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to come",
     "answer": "venire",
@@ -844,7 +844,7 @@ window.IELTS_WORDS = [
   {
     "id": 51,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to run",
     "answer": "correre; gestire/dirigere (to run a business)",
@@ -865,7 +865,7 @@ window.IELTS_WORDS = [
   {
     "id": 52,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to stand",
     "answer": "stare in piedi, resistere",
@@ -886,7 +886,7 @@ window.IELTS_WORDS = [
   {
     "id": 53,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to wear",
     "answer": "indossare",
@@ -907,7 +907,7 @@ window.IELTS_WORDS = [
   {
     "id": 54,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to fly",
     "answer": "volare",
@@ -928,7 +928,7 @@ window.IELTS_WORDS = [
   {
     "id": 55,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to drink",
     "answer": "bere",
@@ -949,7 +949,7 @@ window.IELTS_WORDS = [
   {
     "id": 56,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to write",
     "answer": "scrivere",
@@ -970,7 +970,7 @@ window.IELTS_WORDS = [
   {
     "id": 57,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to teach",
     "answer": "insegnare",
@@ -991,7 +991,7 @@ window.IELTS_WORDS = [
   {
     "id": 58,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to fall",
     "answer": "cadere, diminuire (to fall over time = diminuire nel tempo)",
@@ -1012,7 +1012,7 @@ window.IELTS_WORDS = [
   {
     "id": 59,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to split",
     "answer": "dividere",
@@ -1033,7 +1033,7 @@ window.IELTS_WORDS = [
   {
     "id": 60,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to dream",
     "answer": "sognare",
@@ -1054,7 +1054,7 @@ window.IELTS_WORDS = [
   {
     "id": 61,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to remain",
     "answer": "rimanere",
@@ -1069,7 +1069,7 @@ window.IELTS_WORDS = [
   {
     "id": 62,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to last",
     "answer": "durare",
@@ -1084,7 +1084,7 @@ window.IELTS_WORDS = [
   {
     "id": 63,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to occur",
     "answer": "verificarsi, accadere",
@@ -1099,7 +1099,7 @@ window.IELTS_WORDS = [
   {
     "id": 64,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to ensure",
     "answer": "garantire, assicurarsi",
@@ -1114,7 +1114,7 @@ window.IELTS_WORDS = [
   {
     "id": 65,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to maintain",
     "answer": "mantenere, sostenere",
@@ -1129,7 +1129,7 @@ window.IELTS_WORDS = [
   {
     "id": 66,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to obtain",
     "answer": "ottenere",
@@ -1144,7 +1144,7 @@ window.IELTS_WORDS = [
   {
     "id": 67,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to earn",
     "answer": "guadagnare (denaro/stipendio)",
@@ -1159,7 +1159,7 @@ window.IELTS_WORDS = [
   {
     "id": 68,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to lose",
     "answer": "perdere (oggetti, focus, partite; sostantivo: loss = perdita)",
@@ -1180,7 +1180,7 @@ window.IELTS_WORDS = [
   {
     "id": 69,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to miss",
     "answer": "perdere (treno, occasione, evento) o sentire la mancanza di qualcuno",
@@ -1195,7 +1195,7 @@ window.IELTS_WORDS = [
   {
     "id": 70,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to remember",
     "answer": "ricordare",
@@ -1210,7 +1210,7 @@ window.IELTS_WORDS = [
   {
     "id": 71,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to remind (sb of sth)",
     "answer": "ricordare qualcosa a qualcuno",
@@ -1229,7 +1229,7 @@ window.IELTS_WORDS = [
   {
     "id": 72,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to purchase",
     "answer": "acquistare",
@@ -1244,7 +1244,7 @@ window.IELTS_WORDS = [
   {
     "id": 73,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to recommend",
     "answer": "raccomandare, consigliare",
@@ -1259,7 +1259,7 @@ window.IELTS_WORDS = [
   {
     "id": 74,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to represent",
     "answer": "rappresentare, costituire",
@@ -1274,7 +1274,7 @@ window.IELTS_WORDS = [
   {
     "id": 75,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to account for",
     "answer": "rappresentare, costituire (una quota/percentuale) o spiegare",
@@ -1289,7 +1289,7 @@ window.IELTS_WORDS = [
   {
     "id": 76,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to demonstrate / to illustrate / to depict",
     "answer": "dimostrare / illustrare / rappresentare",
@@ -1314,7 +1314,7 @@ window.IELTS_WORDS = [
   {
     "id": 77,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to compare",
     "answer": "confrontare",
@@ -1329,7 +1329,7 @@ window.IELTS_WORDS = [
   {
     "id": 78,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to distinguish",
     "answer": "distinguere",
@@ -1344,7 +1344,7 @@ window.IELTS_WORDS = [
   {
     "id": 79,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to refer (to)",
     "answer": "riferirsi (a)",
@@ -1363,7 +1363,7 @@ window.IELTS_WORDS = [
   {
     "id": 80,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to state",
     "answer": "dichiarare, affermare",
@@ -1378,7 +1378,7 @@ window.IELTS_WORDS = [
   {
     "id": 81,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to claim",
     "answer": "sostenere, affermare, reclamare",
@@ -1393,7 +1393,7 @@ window.IELTS_WORDS = [
   {
     "id": 82,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to convince",
     "answer": "convincere",
@@ -1408,7 +1408,7 @@ window.IELTS_WORDS = [
   {
     "id": 83,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to assess",
     "answer": "valutare",
@@ -1423,7 +1423,7 @@ window.IELTS_WORDS = [
   {
     "id": 84,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to measure",
     "answer": "misurare",
@@ -1438,7 +1438,7 @@ window.IELTS_WORDS = [
   {
     "id": 85,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to improve",
     "answer": "migliorare",
@@ -1453,7 +1453,7 @@ window.IELTS_WORDS = [
   {
     "id": 86,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to enhance",
     "answer": "migliorare, potenziare",
@@ -1468,7 +1468,7 @@ window.IELTS_WORDS = [
   {
     "id": 87,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to enable / to disable",
     "answer": "permettere, consentire / disabilitare",
@@ -1491,7 +1491,7 @@ window.IELTS_WORDS = [
   {
     "id": 88,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to implement",
     "answer": "attuare, implementare",
@@ -1506,7 +1506,7 @@ window.IELTS_WORDS = [
   {
     "id": 89,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to regulate",
     "answer": "regolare, regolamentare",
@@ -1521,7 +1521,7 @@ window.IELTS_WORDS = [
   {
     "id": 90,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to accommodate",
     "answer": "ospitare, contenere, venire incontro a",
@@ -1536,7 +1536,7 @@ window.IELTS_WORDS = [
   {
     "id": 91,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to negate",
     "answer": "annullare, vanificare",
@@ -1551,7 +1551,7 @@ window.IELTS_WORDS = [
   {
     "id": 92,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to tackle / to address",
     "answer": "affrontare, risolvere un problema",
@@ -1574,7 +1574,7 @@ window.IELTS_WORDS = [
   {
     "id": 93,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to face",
     "answer": "affrontare (one of the biggest problems we are facing)",
@@ -1589,7 +1589,7 @@ window.IELTS_WORDS = [
   {
     "id": 94,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to cope (with)",
     "answer": "far fronte a, gestire",
@@ -1608,7 +1608,7 @@ window.IELTS_WORDS = [
   {
     "id": 95,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to deal with / to be in charge of",
     "answer": "occuparsi di / essere responsabile di",
@@ -1637,7 +1637,7 @@ window.IELTS_WORDS = [
   {
     "id": 96,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to seek",
     "answer": "cercare, perseguire",
@@ -1658,7 +1658,7 @@ window.IELTS_WORDS = [
   {
     "id": 97,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to search (for)",
     "answer": "cercare (search for information)",
@@ -1677,7 +1677,7 @@ window.IELTS_WORDS = [
   {
     "id": 98,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to regard (as)",
     "answer": "considerare (come)",
@@ -1696,7 +1696,7 @@ window.IELTS_WORDS = [
   {
     "id": 99,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to relate (to)",
     "answer": "relazionarsi, comprendere, associare",
@@ -1715,7 +1715,7 @@ window.IELTS_WORDS = [
   {
     "id": 100,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to rely (on)",
     "answer": "fare affidamento, affidarsi",
@@ -1734,7 +1734,7 @@ window.IELTS_WORDS = [
   {
     "id": 101,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to blame",
     "answer": "incolpare",
@@ -1749,7 +1749,7 @@ window.IELTS_WORDS = [
   {
     "id": 102,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to complain",
     "answer": "lamentarsi",
@@ -1764,7 +1764,7 @@ window.IELTS_WORDS = [
   {
     "id": 103,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to warn",
     "answer": "avvisare, mettere in guardia",
@@ -1779,7 +1779,7 @@ window.IELTS_WORDS = [
   {
     "id": 104,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to thank",
     "answer": "ringraziare (thanked us, più naturale di said thanks to us)",
@@ -1794,7 +1794,7 @@ window.IELTS_WORDS = [
   {
     "id": 105,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to harm",
     "answer": "danneggiare",
@@ -1809,7 +1809,7 @@ window.IELTS_WORDS = [
   {
     "id": 106,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to ruin",
     "answer": "rovinare",
@@ -1824,7 +1824,7 @@ window.IELTS_WORDS = [
   {
     "id": 107,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to neglect",
     "answer": "trascurare",
@@ -1839,7 +1839,7 @@ window.IELTS_WORDS = [
   {
     "id": 108,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to disregard",
     "answer": "ignorare, non tenere conto di",
@@ -1854,7 +1854,7 @@ window.IELTS_WORDS = [
   {
     "id": 109,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to reject",
     "answer": "rifiutare, respingere",
@@ -1869,7 +1869,7 @@ window.IELTS_WORDS = [
   {
     "id": 110,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to dismiss",
     "answer": "scartare, accantonare, licenziare",
@@ -1884,7 +1884,7 @@ window.IELTS_WORDS = [
   {
     "id": 111,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to deserve",
     "answer": "meritare",
@@ -1899,7 +1899,7 @@ window.IELTS_WORDS = [
   {
     "id": 112,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to regret",
     "answer": "rimpiangere, pentirsi di",
@@ -1914,7 +1914,7 @@ window.IELTS_WORDS = [
   {
     "id": 113,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to spread",
     "answer": "diffondere, spargere, estendersi",
@@ -1935,7 +1935,7 @@ window.IELTS_WORDS = [
   {
     "id": 114,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to shrink",
     "answer": "ridursi, restringersi",
@@ -1956,7 +1956,7 @@ window.IELTS_WORDS = [
   {
     "id": 115,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to soar",
     "answer": "impennarsi, alzarsi in volo",
@@ -1971,7 +1971,7 @@ window.IELTS_WORDS = [
   {
     "id": 116,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to overtake",
     "answer": "superare, sorpassare",
@@ -1992,7 +1992,7 @@ window.IELTS_WORDS = [
   {
     "id": 117,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to range (widely)",
     "answer": "variare, spaziare (ampiamente)",
@@ -2011,7 +2011,7 @@ window.IELTS_WORDS = [
   {
     "id": 118,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to issue",
     "answer": "emettere, rilasciare, pubblicare",
@@ -2026,7 +2026,7 @@ window.IELTS_WORDS = [
   {
     "id": 119,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to outline",
     "answer": "delineare",
@@ -2041,7 +2041,7 @@ window.IELTS_WORDS = [
   {
     "id": 120,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to witness",
     "answer": "assistere a, essere testimone di",
@@ -2056,7 +2056,7 @@ window.IELTS_WORDS = [
   {
     "id": 121,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to aid",
     "answer": "aiutare, assistere",
@@ -2071,7 +2071,7 @@ window.IELTS_WORDS = [
   {
     "id": 122,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to ease",
     "answer": "facilitare, alleviare, attenuare",
@@ -2086,7 +2086,7 @@ window.IELTS_WORDS = [
   {
     "id": 123,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to lessen",
     "answer": "ridurre, diminuire",
@@ -2101,7 +2101,7 @@ window.IELTS_WORDS = [
   {
     "id": 124,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to foster / to promote",
     "answer": "promuovere, favorire",
@@ -2124,7 +2124,7 @@ window.IELTS_WORDS = [
   {
     "id": 125,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to bond",
     "answer": "legare, creare un legame",
@@ -2139,7 +2139,7 @@ window.IELTS_WORDS = [
   {
     "id": 126,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to embrace",
     "answer": "abbracciare, accogliere (anche un'idea/cambiamento)",
@@ -2154,7 +2154,7 @@ window.IELTS_WORDS = [
   {
     "id": 127,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to come up (with)",
     "answer": "venire fuori, emergere / ideare",
@@ -2179,7 +2179,7 @@ window.IELTS_WORDS = [
   {
     "id": 128,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to make up",
     "answer": "costituire, comporre (Women make up just under 50%)",
@@ -2200,7 +2200,7 @@ window.IELTS_WORDS = [
   {
     "id": 129,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to set off",
     "answer": "partire, mettersi in viaggio",
@@ -2221,7 +2221,7 @@ window.IELTS_WORDS = [
   {
     "id": 130,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to show up",
     "answer": "presentarsi, farsi vedere",
@@ -2242,7 +2242,7 @@ window.IELTS_WORDS = [
   {
     "id": 131,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to get rid of",
     "answer": "sbarazzarsi di, liberarsi di",
@@ -2263,7 +2263,7 @@ window.IELTS_WORDS = [
   {
     "id": 132,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to throw away",
     "answer": "buttare via",
@@ -2284,7 +2284,7 @@ window.IELTS_WORDS = [
   {
     "id": 133,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to run out (of) / to be out of",
     "answer": "esaurire, rimanere a corto di / non avere più",
@@ -2321,7 +2321,7 @@ window.IELTS_WORDS = [
   {
     "id": 134,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to run away",
     "answer": "scappare via",
@@ -2342,7 +2342,7 @@ window.IELTS_WORDS = [
   {
     "id": 135,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to put off",
     "answer": "rimandare; scoraggiare (not to be put off)",
@@ -2363,7 +2363,7 @@ window.IELTS_WORDS = [
   {
     "id": 136,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to push towards",
     "answer": "spingere verso",
@@ -2378,7 +2378,7 @@ window.IELTS_WORDS = [
   {
     "id": 137,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to look up to",
     "answer": "ammirare, stimare qualcuno",
@@ -2393,7 +2393,7 @@ window.IELTS_WORDS = [
   {
     "id": 138,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to stand by (sb)",
     "answer": "sostenere, restare fedele/vicino a qualcuno",
@@ -2418,7 +2418,7 @@ window.IELTS_WORDS = [
   {
     "id": 139,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to get ahead",
     "answer": "fare strada, avere successo, portarsi avanti",
@@ -2439,7 +2439,7 @@ window.IELTS_WORDS = [
   {
     "id": 140,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to start off",
     "answer": "iniziare, partire",
@@ -2454,7 +2454,7 @@ window.IELTS_WORDS = [
   {
     "id": 141,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to mislead",
     "answer": "ingannare, fuorviare",
@@ -2475,7 +2475,7 @@ window.IELTS_WORDS = [
   {
     "id": 142,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to bother",
     "answer": "infastidire, disturbare",
@@ -2490,7 +2490,7 @@ window.IELTS_WORDS = [
   {
     "id": 143,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to wonder",
     "answer": "domandarsi, chiedersi",
@@ -2505,7 +2505,7 @@ window.IELTS_WORDS = [
   {
     "id": 144,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to imagine",
     "answer": "immaginare",
@@ -2520,7 +2520,7 @@ window.IELTS_WORDS = [
   {
     "id": 145,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to greet",
     "answer": "salutare, accogliere",
@@ -2535,7 +2535,7 @@ window.IELTS_WORDS = [
   {
     "id": 146,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to heal",
     "answer": "guarire, cicatrizzarsi",
@@ -2550,7 +2550,7 @@ window.IELTS_WORDS = [
   {
     "id": 147,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to cure",
     "answer": "curare",
@@ -2565,7 +2565,7 @@ window.IELTS_WORDS = [
   {
     "id": 148,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to get sick / to get hurt",
     "answer": "ammalarsi / farsi male",
@@ -2594,7 +2594,7 @@ window.IELTS_WORDS = [
   {
     "id": 149,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to be born",
     "answer": "nascere (I was born in Italy)",
@@ -2615,7 +2615,7 @@ window.IELTS_WORDS = [
   {
     "id": 150,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to be fired",
     "answer": "essere licenziato",
@@ -2630,7 +2630,7 @@ window.IELTS_WORDS = [
   {
     "id": 151,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to behave",
     "answer": "comportarsi",
@@ -2645,7 +2645,7 @@ window.IELTS_WORDS = [
   {
     "id": 152,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to steal",
     "answer": "rubare",
@@ -2666,7 +2666,7 @@ window.IELTS_WORDS = [
   {
     "id": 153,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to sell",
     "answer": "vendere",
@@ -2687,7 +2687,7 @@ window.IELTS_WORDS = [
   {
     "id": 154,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to lock",
     "answer": "chiudere a chiave",
@@ -2702,7 +2702,7 @@ window.IELTS_WORDS = [
   {
     "id": 155,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to decorate",
     "answer": "decorare",
@@ -2717,7 +2717,7 @@ window.IELTS_WORDS = [
   {
     "id": 156,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to bake",
     "answer": "cuocere al forno",
@@ -2732,7 +2732,7 @@ window.IELTS_WORDS = [
   {
     "id": 157,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "EN_IT",
     "prompt": "to major (in)",
     "answer": "specializzarsi / laurearsi in una materia all'università",
@@ -2751,7 +2751,7 @@ window.IELTS_WORDS = [
   {
     "id": 158,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "IT_EN",
     "prompt": "raffreddare",
     "answer": "to cool",
@@ -2766,7 +2766,7 @@ window.IELTS_WORDS = [
   {
     "id": 159,
     "catCode": "B",
-    "category": "Verbi e Phrasal Verbs",
+    "category": "Verbs & Phrasal Verbs",
     "direction": "IT_EN",
     "prompt": "fissare (con lo sguardo)",
     "answer": "to stare (at)",
@@ -2785,7 +2785,7 @@ window.IELTS_WORDS = [
   {
     "id": 160,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "government",
     "answer": "governo",
@@ -2799,7 +2799,7 @@ window.IELTS_WORDS = [
   {
     "id": 161,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "environment",
     "answer": "ambiente",
@@ -2813,7 +2813,7 @@ window.IELTS_WORDS = [
   {
     "id": 162,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "sustainability",
     "answer": "sostenibilità",
@@ -2827,7 +2827,7 @@ window.IELTS_WORDS = [
   {
     "id": 163,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "technology",
     "answer": "tecnologia",
@@ -2841,7 +2841,7 @@ window.IELTS_WORDS = [
   {
     "id": 164,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "science / scientist",
     "answer": "scienza / scienziato",
@@ -2861,7 +2861,7 @@ window.IELTS_WORDS = [
   {
     "id": 165,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "history",
     "answer": "storia",
@@ -2875,7 +2875,7 @@ window.IELTS_WORDS = [
   {
     "id": 166,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "literature",
     "answer": "letteratura",
@@ -2889,7 +2889,7 @@ window.IELTS_WORDS = [
   {
     "id": 167,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "economy / economics",
     "answer": "economia / la materia economica",
@@ -2915,7 +2915,7 @@ window.IELTS_WORDS = [
   {
     "id": 168,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "healthcare",
     "answer": "assistenza sanitaria",
@@ -2929,7 +2929,7 @@ window.IELTS_WORDS = [
   {
     "id": 169,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "health",
     "answer": "salute",
@@ -2943,7 +2943,7 @@ window.IELTS_WORDS = [
   {
     "id": 170,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "welfare",
     "answer": "benessere sociale, previdenza",
@@ -2957,7 +2957,7 @@ window.IELTS_WORDS = [
   {
     "id": 171,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "wealth",
     "answer": "ricchezza",
@@ -2971,7 +2971,7 @@ window.IELTS_WORDS = [
   {
     "id": 172,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "income",
     "answer": "reddito",
@@ -2985,7 +2985,7 @@ window.IELTS_WORDS = [
   {
     "id": 173,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "revenue",
     "answer": "entrate economiche, fatturato",
@@ -2999,7 +2999,7 @@ window.IELTS_WORDS = [
   {
     "id": 174,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "cost",
     "answer": "costo",
@@ -3013,7 +3013,7 @@ window.IELTS_WORDS = [
   {
     "id": 175,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "fee",
     "answer": "tariffa, quota, parcella (for a fee = a pagamento; free of charge = gratuito)",
@@ -3027,7 +3027,7 @@ window.IELTS_WORDS = [
   {
     "id": 176,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "fine",
     "answer": "multa",
@@ -3041,7 +3041,7 @@ window.IELTS_WORDS = [
   {
     "id": 177,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "consumer",
     "answer": "consumatore",
@@ -3055,7 +3055,7 @@ window.IELTS_WORDS = [
   {
     "id": 178,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "employer / employee / employment",
     "answer": "datore di lavoro / dipendente / impiego",
@@ -3076,7 +3076,7 @@ window.IELTS_WORDS = [
   {
     "id": 179,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "job / task",
     "answer": "lavoro (impiego, countable) / compito, mansione",
@@ -3096,7 +3096,7 @@ window.IELTS_WORDS = [
   {
     "id": 180,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "work",
     "answer": "lavoro",
@@ -3110,7 +3110,7 @@ window.IELTS_WORDS = [
   {
     "id": 181,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "colleague",
     "answer": "collega",
@@ -3124,7 +3124,7 @@ window.IELTS_WORDS = [
   {
     "id": 182,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "commuter (da to commute)",
     "answer": "pendolare",
@@ -3138,7 +3138,7 @@ window.IELTS_WORDS = [
   {
     "id": 183,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "assistance",
     "answer": "assistenza",
@@ -3152,7 +3152,7 @@ window.IELTS_WORDS = [
   {
     "id": 184,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "demand",
     "answer": "domanda, richiesta",
@@ -3166,7 +3166,7 @@ window.IELTS_WORDS = [
   {
     "id": 185,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "development",
     "answer": "sviluppo (no further developments)",
@@ -3180,7 +3180,7 @@ window.IELTS_WORDS = [
   {
     "id": 186,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "result",
     "answer": "risultato",
@@ -3194,7 +3194,7 @@ window.IELTS_WORDS = [
   {
     "id": 187,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "choice",
     "answer": "scelta",
@@ -3208,7 +3208,7 @@ window.IELTS_WORDS = [
   {
     "id": 188,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "ability",
     "answer": "abilità, capacità",
@@ -3222,7 +3222,7 @@ window.IELTS_WORDS = [
   {
     "id": 189,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "creativity",
     "answer": "creatività",
@@ -3236,7 +3236,7 @@ window.IELTS_WORDS = [
   {
     "id": 190,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "strength",
     "answer": "forza",
@@ -3250,7 +3250,7 @@ window.IELTS_WORDS = [
   {
     "id": 191,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "reality",
     "answer": "realtà",
@@ -3264,7 +3264,7 @@ window.IELTS_WORDS = [
   {
     "id": 192,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "experience",
     "answer": "esperienza",
@@ -3278,7 +3278,7 @@ window.IELTS_WORDS = [
   {
     "id": 193,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "thought",
     "answer": "pensiero",
@@ -3292,7 +3292,7 @@ window.IELTS_WORDS = [
   {
     "id": 194,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "view",
     "answer": "visione, punto di vista",
@@ -3306,7 +3306,7 @@ window.IELTS_WORDS = [
   {
     "id": 195,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "topic",
     "answer": "argomento, tema",
@@ -3320,7 +3320,7 @@ window.IELTS_WORDS = [
   {
     "id": 196,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "statement",
     "answer": "dichiarazione, affermazione",
@@ -3334,7 +3334,7 @@ window.IELTS_WORDS = [
   {
     "id": 197,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "remark",
     "answer": "osservazione, commento",
@@ -3348,7 +3348,7 @@ window.IELTS_WORDS = [
   {
     "id": 198,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "aim",
     "answer": "scopo, obiettivo",
@@ -3362,7 +3362,7 @@ window.IELTS_WORDS = [
   {
     "id": 199,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "concern",
     "answer": "preoccupazione (to be concerned = essere preoccupato)",
@@ -3376,7 +3376,7 @@ window.IELTS_WORDS = [
   {
     "id": 200,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "danger",
     "answer": "pericolo",
@@ -3390,7 +3390,7 @@ window.IELTS_WORDS = [
   {
     "id": 201,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "threat",
     "answer": "minaccia",
@@ -3404,7 +3404,7 @@ window.IELTS_WORDS = [
   {
     "id": 202,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "chaos",
     "answer": "caos",
@@ -3418,7 +3418,7 @@ window.IELTS_WORDS = [
   {
     "id": 203,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "trait",
     "answer": "tratto, caratteristica",
@@ -3432,7 +3432,7 @@ window.IELTS_WORDS = [
   {
     "id": 204,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "feature",
     "answer": "caratteristica, elemento distintivo",
@@ -3446,7 +3446,7 @@ window.IELTS_WORDS = [
   {
     "id": 205,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "character / characteristic",
     "answer": "carattere / caratteristica",
@@ -3466,7 +3466,7 @@ window.IELTS_WORDS = [
   {
     "id": 206,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "hurdle",
     "answer": "ostacolo",
@@ -3480,7 +3480,7 @@ window.IELTS_WORDS = [
   {
     "id": 207,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "framework",
     "answer": "struttura, quadro di riferimento",
@@ -3494,7 +3494,7 @@ window.IELTS_WORDS = [
   {
     "id": 208,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "benchmark",
     "answer": "punto di riferimento, parametro",
@@ -3508,7 +3508,7 @@ window.IELTS_WORDS = [
   {
     "id": 209,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "average",
     "answer": "media / medio",
@@ -3522,7 +3522,7 @@ window.IELTS_WORDS = [
   {
     "id": 210,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "percentage",
     "answer": "percentuale",
@@ -3536,7 +3536,7 @@ window.IELTS_WORDS = [
   {
     "id": 211,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "quality",
     "answer": "qualità (better quality, NON higher quality)",
@@ -3550,7 +3550,7 @@ window.IELTS_WORDS = [
   {
     "id": 212,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "speed",
     "answer": "velocità",
@@ -3564,7 +3564,7 @@ window.IELTS_WORDS = [
   {
     "id": 213,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "forecast",
     "answer": "previsione",
@@ -3578,7 +3578,7 @@ window.IELTS_WORDS = [
   {
     "id": 214,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "flow chart",
     "answer": "diagramma di flusso",
@@ -3592,7 +3592,7 @@ window.IELTS_WORDS = [
   {
     "id": 215,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "downward trend / upward trend",
     "answer": "tendenza al ribasso / al rialzo",
@@ -3612,7 +3612,7 @@ window.IELTS_WORDS = [
   {
     "id": 216,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "draft",
     "answer": "bozza",
@@ -3626,7 +3626,7 @@ window.IELTS_WORDS = [
   {
     "id": 217,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "commitment / devotion",
     "answer": "impegno / dedizione, devozione",
@@ -3646,7 +3646,7 @@ window.IELTS_WORDS = [
   {
     "id": 218,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "delay",
     "answer": "ritardo",
@@ -3660,7 +3660,7 @@ window.IELTS_WORDS = [
   {
     "id": 219,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "privilege",
     "answer": "privilegio",
@@ -3674,7 +3674,7 @@ window.IELTS_WORDS = [
   {
     "id": 220,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "upbringing",
     "answer": "educazione (ricevuta crescendo in famiglia)",
@@ -3688,7 +3688,7 @@ window.IELTS_WORDS = [
   {
     "id": 221,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "further education",
     "answer": "istruzione superiore / post-diploma",
@@ -3702,7 +3702,7 @@ window.IELTS_WORDS = [
   {
     "id": 222,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "engineering / engineer",
     "answer": "ingegneria (materia) / ingegnere (professione)",
@@ -3722,7 +3722,7 @@ window.IELTS_WORDS = [
   {
     "id": 223,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "faculty",
     "answer": "facoltà universitaria (o capacità)",
@@ -3736,7 +3736,7 @@ window.IELTS_WORDS = [
   {
     "id": 224,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "pupil",
     "answer": "allievo, alunno",
@@ -3750,7 +3750,7 @@ window.IELTS_WORDS = [
   {
     "id": 225,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "author / chapter / plot",
     "answer": "autore / capitolo / trama",
@@ -3771,7 +3771,7 @@ window.IELTS_WORDS = [
   {
     "id": 226,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "youth",
     "answer": "gioventù (the youth = i giovani; come aggettivo usa young, NON I am youth)",
@@ -3791,7 +3791,7 @@ window.IELTS_WORDS = [
   {
     "id": 227,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "elder / the elderly",
     "answer": "anziano / gli anziani",
@@ -3822,7 +3822,7 @@ window.IELTS_WORDS = [
   {
     "id": 228,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "sibling",
     "answer": "fratello o sorella",
@@ -3836,7 +3836,7 @@ window.IELTS_WORDS = [
   {
     "id": 229,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "child / man / woman / person",
     "answer": "bambino / uomo / donna / persona",
@@ -3864,7 +3864,7 @@ window.IELTS_WORDS = [
   {
     "id": 230,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "neighbour (UK) / neighbor (US)",
     "answer": "vicino di casa",
@@ -3885,7 +3885,7 @@ window.IELTS_WORDS = [
   {
     "id": 231,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "acquaintance",
     "answer": "conoscente",
@@ -3899,7 +3899,7 @@ window.IELTS_WORDS = [
   {
     "id": 232,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "foreigner / stranger",
     "answer": "straniero (di altro Paese) / sconosciuto",
@@ -3919,7 +3919,7 @@ window.IELTS_WORDS = [
   {
     "id": 233,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "hometown",
     "answer": "città natale",
@@ -3933,7 +3933,7 @@ window.IELTS_WORDS = [
   {
     "id": 234,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "council",
     "answer": "consiglio (comunale/locale)",
@@ -3947,7 +3947,7 @@ window.IELTS_WORDS = [
   {
     "id": 235,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "police / policy",
     "answer": "polizia / politica aziendale, regolamento, polizza",
@@ -3973,7 +3973,7 @@ window.IELTS_WORDS = [
   {
     "id": 236,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "infrastructure",
     "answer": "infrastruttura",
@@ -3987,7 +3987,7 @@ window.IELTS_WORDS = [
   {
     "id": 237,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "congestion / rush hour",
     "answer": "congestione, ingorgo / ora di punta",
@@ -4007,7 +4007,7 @@ window.IELTS_WORDS = [
   {
     "id": 238,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "means of transport",
     "answer": "mezzo/i di trasporto",
@@ -4027,7 +4027,7 @@ window.IELTS_WORDS = [
   {
     "id": 239,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "travel / trip / journey / holiday",
     "answer": "viaggio (verbo o astratto uncountable) / gita o viaggio breve / tragitto (go on a journey) / vacanza (go on holiday)",
@@ -4049,7 +4049,7 @@ window.IELTS_WORDS = [
   {
     "id": 240,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "shopping centre / mall",
     "answer": "centro commerciale",
@@ -4069,7 +4069,7 @@ window.IELTS_WORDS = [
   {
     "id": 241,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "multinational chain",
     "answer": "catena multinazionale",
@@ -4083,7 +4083,7 @@ window.IELTS_WORDS = [
   {
     "id": 242,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "commodity",
     "answer": "bene, risorsa (a rare commodity)",
@@ -4097,7 +4097,7 @@ window.IELTS_WORDS = [
   {
     "id": 243,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "urban area / countryside",
     "answer": "area urbana / campagna",
@@ -4117,7 +4117,7 @@ window.IELTS_WORDS = [
   {
     "id": 244,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "facility / amenity",
     "answer": "struttura, servizio, comodità (spesso plurali: facilities / amenities)",
@@ -4137,7 +4137,7 @@ window.IELTS_WORDS = [
   {
     "id": 245,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "venue",
     "answer": "sede, luogo di un evento",
@@ -4151,7 +4151,7 @@ window.IELTS_WORDS = [
   {
     "id": 246,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "leisure",
     "answer": "tempo libero (leisure time)",
@@ -4165,7 +4165,7 @@ window.IELTS_WORDS = [
   {
     "id": 247,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "pleasure / comfort",
     "answer": "piacere",
@@ -4185,7 +4185,7 @@ window.IELTS_WORDS = [
   {
     "id": 248,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "entertainment",
     "answer": "intrattenimento",
@@ -4199,7 +4199,7 @@ window.IELTS_WORDS = [
   {
     "id": 249,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "mood",
     "answer": "umore",
@@ -4213,7 +4213,7 @@ window.IELTS_WORDS = [
   {
     "id": 250,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "anxiety",
     "answer": "ansia",
@@ -4227,7 +4227,7 @@ window.IELTS_WORDS = [
   {
     "id": 251,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "disease",
     "answer": "malattia",
@@ -4241,7 +4241,7 @@ window.IELTS_WORDS = [
   {
     "id": 252,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "injury / pain",
     "answer": "ferita, infortunio / dolore",
@@ -4261,7 +4261,7 @@ window.IELTS_WORDS = [
   {
     "id": 253,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "sleeping pattern",
     "answer": "ritmo/schema del sonno",
@@ -4275,7 +4275,7 @@ window.IELTS_WORDS = [
   {
     "id": 254,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "hunger",
     "answer": "fame",
@@ -4289,7 +4289,7 @@ window.IELTS_WORDS = [
   {
     "id": 255,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "anger",
     "answer": "rabbia",
@@ -4303,7 +4303,7 @@ window.IELTS_WORDS = [
   {
     "id": 256,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "IT_EN",
     "prompt": "sorpresa",
     "answer": "surprise",
@@ -4317,7 +4317,7 @@ window.IELTS_WORDS = [
   {
     "id": 257,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "fright",
     "answer": "spavento, paura",
@@ -4331,7 +4331,7 @@ window.IELTS_WORDS = [
   {
     "id": 258,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "shame",
     "answer": "vergogna",
@@ -4345,7 +4345,7 @@ window.IELTS_WORDS = [
   {
     "id": 259,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "pride",
     "answer": "orgoglio",
@@ -4359,7 +4359,7 @@ window.IELTS_WORDS = [
   {
     "id": 260,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "gratitude",
     "answer": "gratitudine",
@@ -4373,7 +4373,7 @@ window.IELTS_WORDS = [
   {
     "id": 261,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "relief",
     "answer": "sollievo",
@@ -4387,7 +4387,7 @@ window.IELTS_WORDS = [
   {
     "id": 262,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "worth",
     "answer": "valore",
@@ -4401,7 +4401,7 @@ window.IELTS_WORDS = [
   {
     "id": 263,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "reward",
     "answer": "ricompensa",
@@ -4415,7 +4415,7 @@ window.IELTS_WORDS = [
   {
     "id": 264,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "gain",
     "answer": "guadagno",
@@ -4429,7 +4429,7 @@ window.IELTS_WORDS = [
   {
     "id": 265,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "waste",
     "answer": "spreco, rifiuti",
@@ -4443,7 +4443,7 @@ window.IELTS_WORDS = [
   {
     "id": 266,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "litter / garbage dump",
     "answer": "rifiuti a terra / discarica",
@@ -4463,7 +4463,7 @@ window.IELTS_WORDS = [
   {
     "id": 267,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "care",
     "answer": "cura, attenzione",
@@ -4477,7 +4477,7 @@ window.IELTS_WORDS = [
   {
     "id": 268,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "help",
     "answer": "aiuto",
@@ -4491,7 +4491,7 @@ window.IELTS_WORDS = [
   {
     "id": 269,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "weather / rain / wind / sun",
     "answer": "meteo / pioggia / vento / sole",
@@ -4513,7 +4513,7 @@ window.IELTS_WORDS = [
   {
     "id": 270,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "noise",
     "answer": "rumore",
@@ -4527,7 +4527,7 @@ window.IELTS_WORDS = [
   {
     "id": 271,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "traffic",
     "answer": "traffico",
@@ -4541,7 +4541,7 @@ window.IELTS_WORDS = [
   {
     "id": 272,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "border",
     "answer": "confine",
@@ -4555,7 +4555,7 @@ window.IELTS_WORDS = [
   {
     "id": 273,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "apartment",
     "answer": "appartamento",
@@ -4569,7 +4569,7 @@ window.IELTS_WORDS = [
   {
     "id": 274,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "furniture / luggage / baggage",
     "answer": "mobili / bagaglio",
@@ -4596,7 +4596,7 @@ window.IELTS_WORDS = [
   {
     "id": 275,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "clothing / clothes",
     "answer": "abbigliamento (uncountable) / vestiti",
@@ -4622,7 +4622,7 @@ window.IELTS_WORDS = [
   {
     "id": 276,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "trousers",
     "answer": "pantaloni",
@@ -4642,7 +4642,7 @@ window.IELTS_WORDS = [
   {
     "id": 277,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "restaurant",
     "answer": "ristorante",
@@ -4656,7 +4656,7 @@ window.IELTS_WORDS = [
   {
     "id": 278,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "waiter / waitress / server",
     "answer": "cameriere / cameriera / cameriere (neutro)",
@@ -4677,7 +4677,7 @@ window.IELTS_WORDS = [
   {
     "id": 279,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "hall",
     "answer": "sala, ingresso",
@@ -4691,7 +4691,7 @@ window.IELTS_WORDS = [
   {
     "id": 280,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "photo",
     "answer": "foto",
@@ -4711,7 +4711,7 @@ window.IELTS_WORDS = [
   {
     "id": 281,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "kitchen / chicken",
     "answer": "cucina / pollo",
@@ -4731,7 +4731,7 @@ window.IELTS_WORDS = [
   {
     "id": 282,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "strawberry",
     "answer": "fragola",
@@ -4745,7 +4745,7 @@ window.IELTS_WORDS = [
   {
     "id": 283,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "wheel",
     "answer": "ruota",
@@ -4759,7 +4759,7 @@ window.IELTS_WORDS = [
   {
     "id": 284,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "foot",
     "answer": "piede (on foot = a piedi)",
@@ -4779,7 +4779,7 @@ window.IELTS_WORDS = [
   {
     "id": 285,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "word / world",
     "answer": "parola / mondo",
@@ -4799,7 +4799,7 @@ window.IELTS_WORDS = [
   {
     "id": 286,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "IT_EN",
     "prompt": "Est / Ovest",
     "answer": "East / West",
@@ -4817,7 +4817,7 @@ window.IELTS_WORDS = [
   {
     "id": 287,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "hundred / thousand",
     "answer": "centinaio / migliaio",
@@ -4843,7 +4843,7 @@ window.IELTS_WORDS = [
   {
     "id": 288,
     "catCode": "C",
-    "category": "Sostantivi",
+    "category": "Nouns",
     "direction": "EN_IT",
     "prompt": "Tuesday / Thursday",
     "answer": "martedì / giovedì",
@@ -4863,7 +4863,7 @@ window.IELTS_WORDS = [
   {
     "id": 289,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "aware / unaware / self-aware",
     "answer": "consapevole / inconsapevole / consapevole di sé",
@@ -4884,7 +4884,7 @@ window.IELTS_WORDS = [
   {
     "id": 290,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "willing",
     "answer": "disposto (to be willing to; sostantivo: will = volontà)",
@@ -4898,7 +4898,7 @@ window.IELTS_WORDS = [
   {
     "id": 291,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "likely",
     "answer": "probabile (it is likely)",
@@ -4912,7 +4912,7 @@ window.IELTS_WORDS = [
   {
     "id": 292,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "feasible",
     "answer": "fattibile, realizzabile",
@@ -4926,7 +4926,7 @@ window.IELTS_WORDS = [
   {
     "id": 293,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "cost-effective",
     "answer": "conveniente in rapporto qualità/prezzo, vantaggioso",
@@ -4940,7 +4940,7 @@ window.IELTS_WORDS = [
   {
     "id": 294,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "widespread",
     "answer": "diffuso, capillare",
@@ -4954,7 +4954,7 @@ window.IELTS_WORDS = [
   {
     "id": 295,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "common",
     "answer": "comune",
@@ -4968,7 +4968,7 @@ window.IELTS_WORDS = [
   {
     "id": 296,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "huge",
     "answer": "enorme",
@@ -4982,7 +4982,7 @@ window.IELTS_WORDS = [
   {
     "id": 297,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "further",
     "answer": "ulteriore",
@@ -5002,7 +5002,7 @@ window.IELTS_WORDS = [
   {
     "id": 298,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "good / bad",
     "answer": "buono / cattivo",
@@ -5028,7 +5028,7 @@ window.IELTS_WORDS = [
   {
     "id": 299,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "long-term",
     "answer": "a lungo termine (long-term career / plans)",
@@ -5042,7 +5042,7 @@ window.IELTS_WORDS = [
   {
     "id": 300,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "fast-paced",
     "answer": "dal ritmo frenetico (fast-paced life)",
@@ -5056,7 +5056,7 @@ window.IELTS_WORDS = [
   {
     "id": 301,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "brief",
     "answer": "breve",
@@ -5070,7 +5070,7 @@ window.IELTS_WORDS = [
   {
     "id": 302,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "main / chief",
     "answer": "principale (the chief cause)",
@@ -5090,7 +5090,7 @@ window.IELTS_WORDS = [
   {
     "id": 303,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "pivotal",
     "answer": "cruciale, fondamentale",
@@ -5104,7 +5104,7 @@ window.IELTS_WORDS = [
   {
     "id": 304,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "convenient",
     "answer": "comodo, pratico da usare/raggiungere",
@@ -5118,7 +5118,7 @@ window.IELTS_WORDS = [
   {
     "id": 305,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "efficient",
     "answer": "efficiente",
@@ -5132,7 +5132,7 @@ window.IELTS_WORDS = [
   {
     "id": 306,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "endangered (da danger)",
     "answer": "in via di estinzione",
@@ -5146,7 +5146,7 @@ window.IELTS_WORDS = [
   {
     "id": 307,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "fair / unfair",
     "answer": "giusto, equo / ingiusto",
@@ -5166,7 +5166,7 @@ window.IELTS_WORDS = [
   {
     "id": 308,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "sure",
     "answer": "sicuro",
@@ -5180,7 +5180,7 @@ window.IELTS_WORDS = [
   {
     "id": 309,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "familiar (with)",
     "answer": "familiare con, pratico di",
@@ -5196,7 +5196,7 @@ window.IELTS_WORDS = [
   {
     "id": 310,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "unforeseen / unexpected / sudden",
     "answer": "imprevisto / inaspettato / improvviso",
@@ -5217,7 +5217,7 @@ window.IELTS_WORDS = [
   {
     "id": 311,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "strict",
     "answer": "severo, rigido",
@@ -5231,7 +5231,7 @@ window.IELTS_WORDS = [
   {
     "id": 312,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "eager",
     "answer": "desideroso, impaziente",
@@ -5245,7 +5245,7 @@ window.IELTS_WORDS = [
   {
     "id": 313,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "keen (on)",
     "answer": "appassionato di, desideroso di",
@@ -5261,7 +5261,7 @@ window.IELTS_WORDS = [
   {
     "id": 314,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "curious",
     "answer": "curioso",
@@ -5275,7 +5275,7 @@ window.IELTS_WORDS = [
   {
     "id": 315,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "polite",
     "answer": "educato, cortese",
@@ -5289,7 +5289,7 @@ window.IELTS_WORDS = [
   {
     "id": 316,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "punctual",
     "answer": "puntuale",
@@ -5303,7 +5303,7 @@ window.IELTS_WORDS = [
   {
     "id": 317,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "hard-working",
     "answer": "gran lavoratore",
@@ -5317,7 +5317,7 @@ window.IELTS_WORDS = [
   {
     "id": 318,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "multitasking",
     "answer": "capace di gestire più compiti insieme",
@@ -5331,7 +5331,7 @@ window.IELTS_WORDS = [
   {
     "id": 319,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "clever",
     "answer": "intelligente, sveglio",
@@ -5345,7 +5345,7 @@ window.IELTS_WORDS = [
   {
     "id": 320,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "great",
     "answer": "ottimo, fantastico",
@@ -5359,7 +5359,7 @@ window.IELTS_WORDS = [
   {
     "id": 321,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "awkward",
     "answer": "imbarazzante, goffo, scomodo",
@@ -5373,7 +5373,7 @@ window.IELTS_WORDS = [
   {
     "id": 322,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "odd",
     "answer": "strano, dispari",
@@ -5387,7 +5387,7 @@ window.IELTS_WORDS = [
   {
     "id": 323,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "dull",
     "answer": "noioso, monotono, spento",
@@ -5401,7 +5401,7 @@ window.IELTS_WORDS = [
   {
     "id": 324,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "silly",
     "answer": "sciocco",
@@ -5415,7 +5415,7 @@ window.IELTS_WORDS = [
   {
     "id": 325,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "empty",
     "answer": "vuoto",
@@ -5429,7 +5429,7 @@ window.IELTS_WORDS = [
   {
     "id": 326,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "narrow",
     "answer": "stretto",
@@ -5443,7 +5443,7 @@ window.IELTS_WORDS = [
   {
     "id": 327,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "sharp",
     "answer": "affilato, netto, acuto",
@@ -5457,7 +5457,7 @@ window.IELTS_WORDS = [
   {
     "id": 328,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "smooth",
     "answer": "liscio, scorrevole",
@@ -5471,7 +5471,7 @@ window.IELTS_WORDS = [
   {
     "id": 329,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "loud",
     "answer": "rumoroso, ad alto volume",
@@ -5485,7 +5485,7 @@ window.IELTS_WORDS = [
   {
     "id": 330,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "pregnant",
     "answer": "incinta",
@@ -5499,7 +5499,7 @@ window.IELTS_WORDS = [
   {
     "id": 331,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "together",
     "answer": "insieme",
@@ -5513,7 +5513,7 @@ window.IELTS_WORDS = [
   {
     "id": 332,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "pretty",
     "answer": "carino / piuttosto",
@@ -5527,7 +5527,7 @@ window.IELTS_WORDS = [
   {
     "id": 333,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "high",
     "answer": "alto",
@@ -5541,7 +5541,7 @@ window.IELTS_WORDS = [
   {
     "id": 334,
     "catCode": "D",
-    "category": "Aggettivi",
+    "category": "Adjectives",
     "direction": "EN_IT",
     "prompt": "beautiful",
     "answer": "bello",

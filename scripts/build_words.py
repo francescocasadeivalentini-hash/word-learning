@@ -10,10 +10,10 @@ WORDS_JS_PATH = BASE_DIR / "words.js"
 ICONS_DIR = BASE_DIR / "icons"
 
 CATEGORY_MAP = {
-    "A": "Connettivi e Avverbi",
-    "B": "Verbi e Phrasal Verbs",
-    "C": "Sostantivi",
-    "D": "Aggettivi",
+    "A": "Connectors & Adverbs",
+    "B": "Verbs & Phrasal Verbs",
+    "C": "Nouns",
+    "D": "Adjectives",
 }
 
 # Balanced slices per category across 6 days (Monday-Saturday):

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
@@ -13,62 +13,62 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./styles.css?v=6" />
+  <link rel="stylesheet" href="./styles.css?v=7" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Header con counter in alto a sinistra e tasto + in alto a destra -->
+    <!-- Top Header with left progress counter and right + button -->
     <header class="top-bar">
       <div class="top-bar-row">
         <div class="counter-pill" id="dailyCounterPill" aria-live="polite">
           <span class="counter-main" id="dailyCounter">0 / 56</span>
-          <span class="counter-label">imparate oggi</span>
+          <span class="counter-label">learned today</span>
         </div>
 
         <div class="header-actions">
-          <button class="icon-btn icon-btn-add" id="addWordBtn" type="button" title="Aggiungi nuova parola" aria-label="Aggiungi parola">
+          <button class="icon-btn icon-btn-add" id="addWordBtn" type="button" title="Add new word" aria-label="Add word">
             +
           </button>
         </div>
       </div>
 
-      <!-- Barra di avanzamento giornaliera -->
+      <!-- Daily progress bar -->
       <div class="progress-track" aria-hidden="true">
         <div class="progress-fill" id="progressFill"></div>
       </div>
 
-      <!-- Selettore giorni Lun–Dom -->
-      <nav class="day-tabs" id="dayTabs" aria-label="Giorni della settimana"></nav>
+      <!-- Weekday selector Mon-Sun -->
+      <nav class="day-tabs" id="dayTabs" aria-label="Days of the week"></nav>
 
-      <!-- Sotto-barra Domenica (Ripasso 50 vs Tutte le parole) -->
+      <!-- Sunday sub-bar (Top 50 vs Full Review) -->
       <div class="sunday-bar hidden" id="sundayBar">
-        <button class="sunday-mode-btn active" id="sundayMode50" type="button">Sfida 50 (errori prima)</button>
-        <button class="sunday-mode-btn" id="sundayModeAll" type="button">Ripasso Totale</button>
+        <button class="sunday-mode-btn active" id="sundayMode50" type="button">Top 50 (mistakes first)</button>
+        <button class="sunday-mode-btn" id="sundayModeAll" type="button">Full Review</button>
       </div>
     </header>
 
-    <!-- Area centrale Flashcard -->
+    <!-- Main Flashcard Stage -->
     <main class="main-stage" id="mainStage">
       <section class="flashcard" id="flashcardSection">
         <div class="card-meta">
-          <span class="badge badge-cat" id="cardCategory">Connettivi e Avverbi</span>
+          <span class="badge badge-cat" id="cardCategory">Connectors &amp; Adverbs</span>
         </div>
 
         <div class="status-banner hidden" id="mustTypeBanner">
-          ✍️ Conferma come si scrive in inglese
+          ✍️ Confirm the English spelling
         </div>
 
         <div class="card-prompt-wrap">
-          <p class="direction-hint" id="directionHint">Cosa significa?</p>
+          <p class="direction-hint" id="directionHint">What does it mean?</p>
           <h1 class="prompt-word" id="promptWord">because</h1>
         </div>
 
         <div class="irregular-list hidden" id="promptIrregularList"></div>
 
-        <!-- Area feedback / risposta rivelata -->
+        <!-- Feedback / revealed meaning box -->
         <div class="reveal-box hidden" id="revealBox">
           <div class="reveal-header">
-            <span class="reveal-tag" id="revealTag">Significato</span>
+            <span class="reveal-tag" id="revealTag">Meaning</span>
           </div>
           <p class="reveal-answer" id="revealAnswer"></p>
           <p class="reveal-attempt hidden" id="revealAttempt"></p>
@@ -77,43 +77,43 @@
         </div>
       </section>
 
-      <!-- Schermata completamento giornata -->
+      <!-- Day completion screen -->
       <section class="complete-card hidden" id="completeSection">
         <div class="complete-emoji">🎉</div>
-        <h2 class="complete-title" id="completeTitle">Obiettivo raggiunto!</h2>
+        <h2 class="complete-title" id="completeTitle">Goal achieved!</h2>
         <p class="complete-subtitle" id="completeSubtitle">
-          Hai completato tutte le parole previste per oggi.
+          You've learned all the words scheduled for today.
         </p>
         <div class="complete-stats" id="completeStats"></div>
         <div class="complete-actions">
-          <button class="btn btn-primary" id="repeatHardBtn" type="button">Ripassa solo gli errori della sessione</button>
-          <button class="btn btn-secondary" id="resetDayCompleteBtn" type="button">Ricomincia questo giorno da 0</button>
+          <button class="btn btn-primary" id="repeatHardBtn" type="button">Review only this session's mistakes</button>
+          <button class="btn btn-secondary" id="resetDayCompleteBtn" type="button">Restart this day from 0</button>
         </div>
       </section>
     </main>
 
-    <!-- Controlli in basso thumb-friendly -->
+    <!-- Thumb-friendly bottom controls -->
     <footer class="controls-dock" id="controlsDock">
-      <!-- CASO 2: Parola in INGLESE (Solo 2 tasti) -->
+      <!-- CASE 2: Word in ENGLISH (2 buttons only) -->
       <div class="controls-group hidden" id="controlsEnIt">
         <button class="btn btn-success btn-xl" id="btnEnKnow" type="button">
-          So cosa significa
+          I know what it means
         </button>
         <button class="btn btn-danger-soft btn-xl" id="btnEnDontKnow" type="button">
-          Non so cosa significa
+          I don't know what it means
         </button>
       </div>
 
-      <!-- CASO 1: Parola in ITALIANO (3 opzioni) -->
+      <!-- CASE 1: Word in ITALIAN (3 options) -->
       <div class="controls-group hidden" id="controlsItEn">
         <form class="type-form" id="typeForm" autocomplete="off">
-          <label class="sr-only" for="englishInput">Scrivi la traduzione in inglese</label>
+          <label class="sr-only" for="englishInput">Type the English translation</label>
           <div class="input-row">
             <input
               id="englishInput"
               class="text-input"
               type="text"
-              placeholder="Scrivi in inglese..."
+              placeholder="Type in English..."
               maxlength="120"
               autocapitalize="none"
               autocorrect="off"
@@ -122,65 +122,65 @@
               enterkeyhint="done"
             />
             <button class="btn btn-primary btn-verify" id="btnVerifyTyping" type="submit">
-              Verifica
+              Check
             </button>
           </div>
         </form>
 
         <button class="btn btn-warning-soft" id="btnItHalfKnow" type="button">
-          So come si traduce, ma non so come si scrive
+          I know the word, but not how to spell it
         </button>
 
         <button class="btn btn-danger-soft" id="btnItDontKnow" type="button">
-          Non so minimamente cosa significa
+          I have no idea what it means
         </button>
 
         <button class="btn btn-ghost hidden" id="btnItStillForgot" type="button">
-          Non ricordo ancora come si scrive (mostra spelling)
+          I still can't remember the spelling (show it)
         </button>
       </div>
 
-      <!-- Azione dopo aver rivelato / verificato la parola -->
+      <!-- Post-reveal action -->
       <div class="controls-group hidden" id="controlsPostReveal">
         <button class="btn btn-primary btn-xl" id="btnNextCard" type="button">
-          Prossima parola →
+          Next word →
         </button>
         <button class="btn btn-ghost hidden" id="btnUndoKnow" type="button">
-          Ops, ricordavo male (ripeti oggi)
+          Oops, I remembered wrong (repeat today)
         </button>
       </div>
     </footer>
   </div>
 
-  <!-- Modale + Aggiungi nuova parola -->
+  <!-- Add New Word Modal (+) -->
   <div class="modal-backdrop hidden" id="addWordModal" role="dialog" aria-modal="true" aria-labelledby="addWordTitle">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h2 id="addWordTitle">Aggiungi nuova parola</h2>
-        <button class="icon-btn" id="closeAddWordBtn" type="button" aria-label="Chiudi">✕</button>
+        <h2 id="addWordTitle">Add a new word</h2>
+        <button class="icon-btn" id="closeAddWordBtn" type="button" aria-label="Close">✕</button>
       </div>
 
       <div class="modal-body">
         <p class="setting-desc">
-          La parola viene assegnata automaticamente al gruppo con meno parole e sarà attiva <strong>da domani</strong>.
+          The word is automatically assigned to the group with the fewest words and will become active <strong>tomorrow</strong>.
         </p>
 
         <form class="add-word-form" id="addWordForm" autocomplete="off">
           <div class="form-field">
-            <span class="field-label">Come vuoi studiarla?</span>
+            <span class="field-label">Study direction</span>
             <div class="segmented-control">
-              <button type="button" class="seg-btn active" id="newDirEnItBtn">Inglese → Italiano</button>
-              <button type="button" class="seg-btn" id="newDirItEnBtn">Italiano → Inglese</button>
+              <button type="button" class="seg-btn active" id="newDirEnItBtn">English → Italian</button>
+              <button type="button" class="seg-btn" id="newDirItEnBtn">Italian → English</button>
             </div>
           </div>
 
           <div class="form-field">
-            <label class="field-label" for="newWordEn">Parola in Inglese</label>
+            <label class="field-label" for="newWordEn">English word</label>
             <input
               id="newWordEn"
               class="text-input"
               type="text"
-              placeholder="es. to foster / resilience"
+              placeholder="e.g. to foster / resilience"
               maxlength="120"
               autocapitalize="none"
               autocorrect="off"
@@ -190,54 +190,54 @@
           </div>
 
           <div class="form-field">
-            <label class="field-label" for="newWordIt">Significato in Italiano</label>
+            <label class="field-label" for="newWordIt">Italian meaning</label>
             <input
               id="newWordIt"
               class="text-input"
               type="text"
-              placeholder="es. promuovere / resilienza"
+              placeholder="e.g. promuovere / resilienza"
               maxlength="120"
               required
             />
           </div>
 
           <div class="form-field">
-            <label class="field-label" for="newWordCat">Categoria</label>
+            <label class="field-label" for="newWordCat">Category</label>
             <select id="newWordCat" class="text-input select-input">
-              <option value="Sostantivi">Sostantivi</option>
-              <option value="Verbi e Phrasal Verbs">Verbi e Phrasal Verbs</option>
-              <option value="Aggettivi">Aggettivi</option>
-              <option value="Connettivi e Avverbi">Connettivi e Avverbi</option>
+              <option value="Nouns">Nouns</option>
+              <option value="Verbs & Phrasal Verbs">Verbs &amp; Phrasal Verbs</option>
+              <option value="Adjectives">Adjectives</option>
+              <option value="Connectors & Adverbs">Connectors &amp; Adverbs</option>
             </select>
           </div>
 
           <div class="form-field">
-            <label class="field-label" for="newWordNotes">Note / Irregolarità (opzionale)</label>
+            <label class="field-label" for="newWordNotes">Notes / Irregular forms (optional)</label>
             <input
               id="newWordNotes"
               class="text-input"
               type="text"
-              placeholder="es. irregolare / formale per Task 2"
+              placeholder="e.g. irregular / formal for Task 2"
               maxlength="240"
             />
           </div>
 
           <button class="btn btn-primary btn-xl" type="submit" id="submitNewWordBtn">
-            Aggiungi parola
+            Add word
           </button>
         </form>
 
         <div class="add-feedback hidden" id="addWordFeedback" role="status"></div>
 
         <div class="setting-block">
-          <h3>Parole aggiunte da te (<span id="customWordsCount">0</span>)</h3>
+          <h3>Words you added (<span id="customWordsCount">0</span>)</h3>
           <div class="custom-words-list" id="customWordsList"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="./words.js?v=6"></script>
-  <script src="./app.js?v=6"></script>
+  <script src="./words.js?v=7"></script>
+  <script src="./app.js?v=7"></script>
 </body>
 </html>
