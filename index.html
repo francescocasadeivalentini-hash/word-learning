@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./styles.css?v=8" />
+  <link rel="stylesheet" href="./styles.css?v=9" />
 </head>
 <body>
   <div class="app-shell">
@@ -26,6 +26,9 @@
         </div>
 
         <div class="header-actions">
+          <button class="icon-btn" id="analyticsBtn" type="button" title="Weekly analytics" aria-label="Analytics">
+            📊
+          </button>
           <button class="icon-btn icon-btn-add" id="addWordBtn" type="button" title="Add new word" aria-label="Add word">
             +
           </button>
@@ -237,7 +240,35 @@
     </div>
   </div>
 
-  <script src="./words.js?v=8"></script>
-  <script src="./app.js?v=8"></script>
+  <!-- Weekly Analytics Modal (📊) -->
+  <div class="modal-backdrop hidden" id="analyticsModal" role="dialog" aria-modal="true" aria-labelledby="analyticsTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="analyticsTitle">Weekly Analytics</h2>
+        <button class="icon-btn" id="closeAnalyticsBtn" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <p class="setting-desc">
+          Words where you clicked the red button on your <strong>first try</strong>, grouped by day of the week.
+        </p>
+
+        <div class="complete-stats" id="analyticsSummary"></div>
+
+        <nav class="analytics-day-tabs" id="analyticsDayTabs" aria-label="Analytics by day"></nav>
+
+        <div class="setting-block">
+          <div class="analytics-heading-row">
+            <h3 id="analyticsDayHeading">Monday</h3>
+            <button class="btn-link-danger hidden" id="clearDayAnalyticsBtn" type="button">Clear day log</button>
+          </div>
+          <div class="custom-words-list" id="analyticsWordsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./words.js?v=9"></script>
+  <script src="./app.js?v=9"></script>
 </body>
 </html>

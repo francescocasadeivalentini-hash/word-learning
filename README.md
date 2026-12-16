@@ -17,8 +17,9 @@
     1. Scrivi subito la traduzione in inglese con la tastiera.
     2. *"So come si traduce, ma non so come si scrive"* → rivela lo spelling (senza aumentare il counter) e te la ripropone più tardi nella giornata **obbligandoti a scriverla**.
     3. *"Non so minimamente cosa significa"* → rivela la parola e la rimette in coda per oggi.
-- **Tasto `+` in alto a destra (Aggiungi parole):** puoi inserire nuove parole in qualsiasi momento; l'app le assegna automaticamente al **gruppo del giorno con meno parole** e le rende attive **dal giorno successivo**.
-- **Uso anche da PC:** interfaccia responsive utilizzabile comodamente da browser desktop (con scorciatoie da tastiera `1`, `2`, `3`, `Invio`).
+- **Tasto `+` in alto a destra (Add new word):** puoi inserire nuove parole in qualsiasi momento; l'app le assegna automaticamente al **gruppo del giorno con meno parole** e le rende attive **dal giorno successivo**.
+- **Weekly Analytics (`📊` in alto a destra):** registra per ogni giorno della settimana (`Mon`–`Sun`) le parole su cui hai premuto il tasto rosso al primo tentativo, così sai subito quali rivedere con più attenzione.
+- **Interfaccia 100% in inglese e supporto PC:** tutti i comandi, giorni della settimana e categorie dell'app sono in inglese, con layout responsive e scorciatoie da tastiera (`1`, `2`, `3`, `Invio`).
 
 ---
 

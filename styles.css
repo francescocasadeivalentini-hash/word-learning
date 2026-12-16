@@ -771,6 +771,77 @@ body {
   gap: 8px;
 }
 
+/* Weekly Analytics Modal */
+.analytics-day-tabs {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.analytics-day-tab {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  border-radius: 12px;
+  padding: 7px 2px;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+}
+
+.analytics-day-tab .day-sub {
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.analytics-day-tab.has-misses:not(.active) {
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+
+.analytics-day-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.analytics-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.analytics-heading-row h3 {
+  margin: 0;
+}
+
+.btn-link-danger {
+  border: none;
+  background: transparent;
+  color: #fca5a5;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+
+.analytics-word-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  border: 1px solid rgba(239, 68, 68, 0.30);
+}
+
 /* Desktop Browser Polish */
 @media (min-width: 640px) {
   .app-shell {

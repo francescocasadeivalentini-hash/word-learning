@@ -1,10 +1,10 @@
-const CACHE_NAME = "word-learning-v8";
+const CACHE_NAME = "word-learning-v9";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=8",
-  "./app.js?v=8",
-  "./words.js?v=8",
+  "./styles.css?v=9",
+  "./app.js?v=9",
+  "./words.js?v=9",
   "./manifest.json",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",

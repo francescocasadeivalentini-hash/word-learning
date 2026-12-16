@@ -42,6 +42,7 @@
     sundayBar: document.getElementById("sundayBar"),
     sundayMode50: document.getElementById("sundayMode50"),
     sundayModeAll: document.getElementById("sundayModeAll"),
+    analyticsBtn: document.getElementById("analyticsBtn"),
     addWordBtn: document.getElementById("addWordBtn"),
 
     flashcardSection: document.getElementById("flashcardSection"),
@@ -92,13 +93,23 @@
     newWordNotes: document.getElementById("newWordNotes"),
     addWordFeedback: document.getElementById("addWordFeedback"),
     customWordsCount: document.getElementById("customWordsCount"),
-    customWordsList: document.getElementById("customWordsList")
+    customWordsList: document.getElementById("customWordsList"),
+
+    analyticsModal: document.getElementById("analyticsModal"),
+    closeAnalyticsBtn: document.getElementById("closeAnalyticsBtn"),
+    analyticsSummary: document.getElementById("analyticsSummary"),
+    analyticsDayTabs: document.getElementById("analyticsDayTabs"),
+    analyticsDayHeading: document.getElementById("analyticsDayHeading"),
+    analyticsWordsList: document.getElementById("analyticsWordsList"),
+    clearDayAnalyticsBtn: document.getElementById("clearDayAnalyticsBtn")
   };
 
   let state = loadState();
   let uiPhase = "QUESTION"; // "QUESTION" | "REVEALED"
   let revealedCardId = null;
   let lastActionUndoableId = null;
+  let lastActionWasFirstTry = false;
+  let analyticsSelectedDay = state.activeDay;
   let newWordDirection = "EN_IT";
   let wordIndexCache = null;
 
@@ -339,7 +350,8 @@
       customWords: [],
       nextCustomId: 10001,
       days: {},
-      stats: {}
+      stats: {},
+      dailyAnalytics: {}
     };
 
     try {
@@ -402,7 +414,20 @@
         }
       }
 
-      return { activeDay, sundayMode, customWords, nextCustomId, days, stats };
+      const dailyAnalytics = {};
+      if (parsed.dailyAnalytics && typeof parsed.dailyAnalytics === "object" && !Array.isArray(parsed.dailyAnalytics)) {
+        for (const key of Object.keys(parsed.dailyAnalytics)) {
+          if (!/^[1-7]$/.test(key)) continue;
+          const entry = parsed.dailyAnalytics[key];
+          if (!entry || typeof entry !== "object" || Array.isArray(entry)) continue;
+          const seenIds = uniqueIntList(entry.seenIds);
+          const seenSet = new Set(seenIds);
+          const redIds = uniqueIntList(entry.redIds).filter((id) => seenSet.has(id));
+          dailyAnalytics[key] = { seenIds, redIds };
+        }
+      }
+
+      return { activeDay, sundayMode, customWords, nextCustomId, days, stats, dailyAnalytics };
     } catch {
       return defaultState;
     }
@@ -440,6 +465,26 @@
       state.stats[wordId] = { timesWrong: 0, timesLearned: 0 };
     }
     state.stats[wordId].timesLearned += 1;
+  }
+
+  function ensureDayAnalytics(dayNum) {
+    const key = String(dayNum);
+    if (!state.dailyAnalytics[key]) {
+      state.dailyAnalytics[key] = { seenIds: [], redIds: [] };
+    }
+    return state.dailyAnalytics[key];
+  }
+
+  // Logs the outcome only on the very first time a word is seen on that weekday.
+  // Returns true if this was the first encounter for that weekday.
+  function recordFirstTry(wordId, wasRed) {
+    const entry = ensureDayAnalytics(state.activeDay);
+    if (entry.seenIds.includes(wordId)) return false;
+    entry.seenIds.push(wordId);
+    if (wasRed && !entry.redIds.includes(wordId)) {
+      entry.redIds.push(wordId);
+    }
+    return true;
   }
 
   function requeueFrontCard(bucket) {
@@ -653,6 +698,7 @@
     bucket.queue = bucket.queue.filter((x) => x !== id);
     bucket.mustTypeIds = bucket.mustTypeIds.filter((x) => x !== id);
     recordLearned(id);
+    lastActionWasFirstTry = recordFirstTry(id, false);
 
     revealedCardId = id;
     lastActionUndoableId = id;
@@ -678,10 +724,12 @@
     if (!word) return;
     const card = getEffectiveCard(word);
 
+    recordFirstTry(id, true);
     recordMistake(id, bucket);
     requeueFrontCard(bucket);
     revealedCardId = id;
     lastActionUndoableId = null;
+    lastActionWasFirstTry = false;
     uiPhase = "REVEALED";
     saveState();
     render();
@@ -701,12 +749,19 @@
     if (id === null) return;
 
     bucket.learnedIds = bucket.learnedIds.filter((x) => x !== id);
+    if (lastActionWasFirstTry) {
+      const entry = ensureDayAnalytics(state.activeDay);
+      if (!entry.redIds.includes(id)) {
+        entry.redIds.push(id);
+      }
+    }
     recordMistake(id, bucket);
     bucket.queue = bucket.queue.filter((x) => x !== id);
     bucket.queue.unshift(id);
     requeueFrontCard(bucket);
     revealedCardId = null;
     lastActionUndoableId = null;
+    lastActionWasFirstTry = false;
     uiPhase = "QUESTION";
     saveState();
     render();
@@ -736,8 +791,10 @@
       bucket.queue = bucket.queue.filter((x) => x !== id);
       bucket.mustTypeIds = bucket.mustTypeIds.filter((x) => x !== id);
       recordLearned(id);
+      recordFirstTry(id, false);
       revealedCardId = id;
       lastActionUndoableId = null;
+      lastActionWasFirstTry = false;
       uiPhase = "REVEALED";
       saveState();
       render();
@@ -753,10 +810,12 @@
       if (!bucket.mustTypeIds.includes(id)) {
         bucket.mustTypeIds.push(id);
       }
+      recordFirstTry(id, true);
       recordMistake(id, bucket);
       requeueFrontCard(bucket);
       revealedCardId = id;
       lastActionUndoableId = null;
+      lastActionWasFirstTry = false;
       uiPhase = "REVEALED";
       saveState();
       render();
@@ -784,9 +843,11 @@
     if (!bucket.mustTypeIds.includes(id)) {
       bucket.mustTypeIds.push(id);
     }
+    recordFirstTry(id, false);
     requeueFrontCard(bucket);
     revealedCardId = id;
     lastActionUndoableId = null;
+    lastActionWasFirstTry = false;
     uiPhase = "REVEALED";
     saveState();
     render();
@@ -809,10 +870,12 @@
     if (!word) return;
     const card = getEffectiveCard(word);
 
+    recordFirstTry(id, true);
     recordMistake(id, bucket);
     requeueFrontCard(bucket);
     revealedCardId = id;
     lastActionUndoableId = null;
+    lastActionWasFirstTry = false;
     uiPhase = "REVEALED";
     saveState();
     render();
@@ -835,10 +898,12 @@
     if (!word) return;
     const card = getEffectiveCard(word);
 
+    recordFirstTry(id, true);
     recordMistake(id, bucket);
     requeueFrontCard(bucket);
     revealedCardId = id;
     lastActionUndoableId = null;
+    lastActionWasFirstTry = false;
     uiPhase = "REVEALED";
     saveState();
     render();
@@ -855,6 +920,7 @@
   el.btnNextCard.addEventListener("click", () => {
     revealedCardId = null;
     lastActionUndoableId = null;
+    lastActionWasFirstTry = false;
     uiPhase = "QUESTION";
     render();
   });
@@ -970,8 +1036,15 @@
     if (revealedCardId === wordId) {
       revealedCardId = null;
       lastActionUndoableId = null;
+      lastActionWasFirstTry = false;
       uiPhase = "QUESTION";
     }
+    Object.keys(state.dailyAnalytics || {}).forEach((k) => {
+      const a = state.dailyAnalytics[k];
+      if (!a) return;
+      a.seenIds = a.seenIds.filter((id) => id !== wordId);
+      a.redIds = a.redIds.filter((id) => id !== wordId);
+    });
     rebuildWordIndex();
     Object.keys(state.days).forEach((key) => {
       syncBucketWithActiveWords(key, state.days[key]);
@@ -1049,12 +1122,125 @@
     render();
   });
 
+  // Weekly Analytics Modal (📊)
+  function renderAnalyticsModal() {
+    let totalSeen = 0;
+    let totalRed = 0;
+    DAY_LABELS.forEach(({ day }) => {
+      const entry = state.dailyAnalytics[String(day)];
+      if (entry) {
+        totalSeen += entry.seenIds.length;
+        totalRed += entry.redIds.length;
+      }
+    });
+
+    const accuracy = totalSeen > 0
+      ? `${Math.round(((totalSeen - totalRed) / totalSeen) * 100)}%`
+      : "—";
+
+    el.analyticsSummary.replaceChildren();
+    [
+      { value: String(totalRed), label: "First-try misses" },
+      { value: accuracy, label: "First-try accuracy" }
+    ].forEach(({ value, label }) => {
+      const box = document.createElement("div");
+      box.className = "stat-box";
+      const valSpan = document.createElement("span");
+      valSpan.className = "stat-value";
+      valSpan.textContent = value;
+      const lblSpan = document.createElement("span");
+      lblSpan.className = "stat-label";
+      lblSpan.textContent = label;
+      box.append(valSpan, lblSpan);
+      el.analyticsSummary.appendChild(box);
+    });
+
+    el.analyticsDayTabs.replaceChildren();
+    DAY_LABELS.forEach(({ day, short }) => {
+      const entry = state.dailyAnalytics[String(day)];
+      const redCount = entry ? entry.redIds.length : 0;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "analytics-day-tab";
+      if (day === analyticsSelectedDay) btn.classList.add("active");
+      if (redCount > 0) btn.classList.add("has-misses");
+
+      const spanShort = document.createElement("span");
+      spanShort.textContent = short;
+      const spanSub = document.createElement("span");
+      spanSub.className = "day-sub";
+      spanSub.textContent = String(redCount);
+      btn.append(spanShort, spanSub);
+
+      btn.addEventListener("click", () => {
+        analyticsSelectedDay = day;
+        renderAnalyticsModal();
+      });
+      el.analyticsDayTabs.appendChild(btn);
+    });
+
+    const dayMeta = DAY_LABELS.find((d) => d.day === analyticsSelectedDay);
+    const dayEntry = state.dailyAnalytics[String(analyticsSelectedDay)] || { seenIds: [], redIds: [] };
+    const redWords = dayEntry.redIds.map((id) => getWordById(id)).filter(Boolean);
+
+    el.analyticsDayHeading.textContent = `${dayMeta ? dayMeta.full : "Day"} · ${redWords.length} first-try ${redWords.length === 1 ? "miss" : "misses"}`;
+    el.clearDayAnalyticsBtn.classList.toggle("hidden", dayEntry.seenIds.length === 0 && dayEntry.redIds.length === 0);
+
+    el.analyticsWordsList.replaceChildren();
+    if (redWords.length === 0) {
+      const p = document.createElement("p");
+      p.className = "custom-word-empty";
+      p.textContent = `No first-try misses recorded for ${dayMeta ? dayMeta.full : "this day"} yet.`;
+      el.analyticsWordsList.appendChild(p);
+      return;
+    }
+
+    redWords.forEach((w) => {
+      const row = document.createElement("div");
+      row.className = "analytics-word-item";
+      const infoDiv = document.createElement("div");
+      infoDiv.className = "custom-word-info";
+
+      const titleSpan = document.createElement("span");
+      titleSpan.className = "custom-word-title";
+      titleSpan.textContent = `${w.prompt} → ${w.answer}`;
+
+      const metaSpan = document.createElement("span");
+      metaSpan.className = "custom-word-meta";
+      metaSpan.textContent = w.category;
+
+      infoDiv.append(titleSpan, metaSpan);
+      row.appendChild(infoDiv);
+      el.analyticsWordsList.appendChild(row);
+    });
+  }
+
+  function openAnalyticsModal() {
+    analyticsSelectedDay = state.activeDay;
+    renderAnalyticsModal();
+    el.analyticsModal.classList.remove("hidden");
+  }
+
+  el.analyticsBtn.addEventListener("click", openAnalyticsModal);
+  el.closeAnalyticsBtn.addEventListener("click", () => el.analyticsModal.classList.add("hidden"));
+  el.analyticsModal.addEventListener("click", (e) => {
+    if (e.target === el.analyticsModal) el.analyticsModal.classList.add("hidden");
+  });
+  el.clearDayAnalyticsBtn.addEventListener("click", () => {
+    delete state.dailyAnalytics[String(analyticsSelectedDay)];
+    saveState();
+    renderAnalyticsModal();
+  });
+
   // Desktop keyboard shortcuts
   document.addEventListener("keydown", (evt) => {
-    const modalOpen = !el.addWordModal.classList.contains("hidden");
+    const modalOpen =
+      !el.addWordModal.classList.contains("hidden") ||
+      !el.analyticsModal.classList.contains("hidden");
     if (modalOpen) {
       if (evt.key === "Escape") {
         el.addWordModal.classList.add("hidden");
+        el.analyticsModal.classList.add("hidden");
       }
       return;
     }
