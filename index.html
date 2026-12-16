@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Word Learning" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Word Learning</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header con counter in alto a sinistra e tasto + in alto a destra -->
+    <header class="top-bar">
+      <div class="top-bar-row">
+        <div class="counter-pill" id="dailyCounterPill" aria-live="polite">
+          <span class="counter-main" id="dailyCounter">0 / 56</span>
+          <span class="counter-label">imparate oggi</span>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-btn icon-btn-add" id="addWordBtn" type="button" title="Aggiungi nuova parola" aria-label="Aggiungi parola">
+            +
+          </button>
+          <button class="icon-btn" id="audioBtn" type="button" title="Ascolta pronuncia inglese" aria-label="Ascolta pronuncia inglese">
+            🔊
+          </button>
+          <button class="icon-btn" id="settingsBtn" type="button" title="Impostazioni e guida" aria-label="Impostazioni">
+            ⚙️
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra di avanzamento giornaliera -->
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <!-- Selettore giorni Lun–Dom -->
+      <nav class="day-tabs" id="dayTabs" aria-label="Giorni della settimana"></nav>
+
+      <!-- Sotto-barra Domenica (Ripasso 50 vs Tutte le parole) -->
+      <div class="sunday-bar hidden" id="sundayBar">
+        <button class="sunday-mode-btn active" id="sundayMode50" type="button">Sfida 50 (errori prima)</button>
+        <button class="sunday-mode-btn" id="sundayModeAll" type="button">Ripasso Totale</button>
+      </div>
+    </header>
+
+    <!-- Area centrale Flashcard -->
+    <main class="main-stage" id="mainStage">
+      <section class="flashcard" id="flashcardSection">
+        <div class="card-meta">
+          <span class="badge badge-cat" id="cardCategory">Connettivi e Avverbi</span>
+          <span class="badge badge-num" id="cardIndex">#1</span>
+        </div>
+
+        <div class="status-banner hidden" id="mustTypeBanner">
+          ✍️ Conferma come si scrive in inglese
+        </div>
+
+        <div class="card-prompt-wrap">
+          <p class="direction-hint" id="directionHint">Cosa significa?</p>
+          <h1 class="prompt-word" id="promptWord">because</h1>
+        </div>
+
+        <div class="irregular-list hidden" id="promptIrregularList"></div>
+
+        <!-- Area feedback / risposta rivelata -->
+        <div class="reveal-box hidden" id="revealBox">
+          <div class="reveal-header">
+            <span class="reveal-tag" id="revealTag">Significato</span>
+            <button class="mini-audio-btn hidden" id="revealAudioBtn" type="button" aria-label="Pronuncia inglese">🔊 Ascolta</button>
+          </div>
+          <p class="reveal-answer" id="revealAnswer"></p>
+          <p class="reveal-attempt hidden" id="revealAttempt"></p>
+          <p class="reveal-notes hidden" id="revealNotes"></p>
+          <div class="irregular-list hidden" id="revealIrregularList"></div>
+        </div>
+      </section>
+
+      <!-- Schermata completamento giornata -->
+      <section class="complete-card hidden" id="completeSection">
+        <div class="complete-emoji">🎉</div>
+        <h2 class="complete-title" id="completeTitle">Obiettivo raggiunto!</h2>
+        <p class="complete-subtitle" id="completeSubtitle">
+          Hai completato tutte le parole previste per oggi.
+        </p>
+        <div class="complete-stats" id="completeStats"></div>
+        <div class="complete-actions">
+          <button class="btn btn-primary" id="repeatHardBtn" type="button">Ripassa solo gli errori della sessione</button>
+          <button class="btn btn-secondary" id="resetDayCompleteBtn" type="button">Ricomincia questo giorno da 0</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Controlli in basso thumb-friendly -->
+    <footer class="controls-dock" id="controlsDock">
+      <!-- CASO 2: Parola in INGLESE (Solo 2 tasti) -->
+      <div class="controls-group hidden" id="controlsEnIt">
+        <button class="btn btn-success btn-xl" id="btnEnKnow" type="button">
+          So cosa significa
+        </button>
+        <button class="btn btn-danger-soft btn-xl" id="btnEnDontKnow" type="button">
+          Non so cosa significa
+        </button>
+      </div>
+
+      <!-- CASO 1: Parola in ITALIANO (3 opzioni) -->
+      <div class="controls-group hidden" id="controlsItEn">
+        <form class="type-form" id="typeForm" autocomplete="off">
+          <label class="sr-only" for="englishInput">Scrivi la traduzione in inglese</label>
+          <div class="input-row">
+            <input
+              id="englishInput"
+              class="text-input"
+              type="text"
+              placeholder="Scrivi in inglese..."
+              autocapitalize="none"
+              autocorrect="off"
+              spellcheck="false"
+              autocomplete="off"
+              enterkeyhint="done"
+            />
+            <button class="btn btn-primary btn-verify" id="btnVerifyTyping" type="submit">
+              Verifica
+            </button>
+          </div>
+        </form>
+
+        <button class="btn btn-warning-soft" id="btnItHalfKnow" type="button">
+          So come si traduce, ma non so come si scrive
+        </button>
+
+        <button class="btn btn-danger-soft" id="btnItDontKnow" type="button">
+          Non so minimamente cosa significa
+        </button>
+
+        <button class="btn btn-ghost hidden" id="btnItStillForgot" type="button">
+          Non ricordo ancora come si scrive (mostra spelling)
+        </button>
+      </div>
+
+      <!-- Azione dopo aver rivelato / verificato la parola -->
+      <div class="controls-group hidden" id="controlsPostReveal">
+        <button class="btn btn-primary btn-xl" id="btnNextCard" type="button">
+          Prossima parola →
+        </button>
+        <button class="btn btn-ghost hidden" id="btnUndoKnow" type="button">
+          Ops, ricordavo male (ripeti oggi)
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modale + Aggiungi nuova parola -->
+  <div class="modal-backdrop hidden" id="addWordModal" role="dialog" aria-modal="true" aria-labelledby="addWordTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="addWordTitle">Aggiungi nuova parola</h2>
+        <button class="icon-btn" id="closeAddWordBtn" type="button" aria-label="Chiudi">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <p class="setting-desc">
+          La parola viene assegnata automaticamente al gruppo con meno parole e sarà attiva <strong>da domani</strong>.
+        </p>
+
+        <form class="add-word-form" id="addWordForm" autocomplete="off">
+          <div class="form-field">
+            <span class="field-label">Come vuoi studiarla?</span>
+            <div class="segmented-control">
+              <button type="button" class="seg-btn active" id="newDirEnItBtn">Inglese → Italiano</button>
+              <button type="button" class="seg-btn" id="newDirItEnBtn">Italiano → Inglese</button>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="newWordEn">Parola in Inglese</label>
+            <input
+              id="newWordEn"
+              class="text-input"
+              type="text"
+              placeholder="es. to foster / resilience"
+              autocapitalize="none"
+              autocorrect="off"
+              spellcheck="false"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="newWordIt">Significato in Italiano</label>
+            <input
+              id="newWordIt"
+              class="text-input"
+              type="text"
+              placeholder="es. promuovere / resilienza"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="newWordCat">Categoria</label>
+            <select id="newWordCat" class="text-input select-input">
+              <option value="Sostantivi">Sostantivi</option>
+              <option value="Verbi e Phrasal Verbs">Verbi e Phrasal Verbs</option>
+              <option value="Aggettivi">Aggettivi</option>
+              <option value="Connettivi e Avverbi">Connettivi e Avverbi</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="newWordNotes">Note / Irregolarità (opzionale)</label>
+            <input
+              id="newWordNotes"
+              class="text-input"
+              type="text"
+              placeholder="es. irregolare / formale per Task 2"
+            />
+          </div>
+
+          <button class="btn btn-primary btn-xl" type="submit" id="submitNewWordBtn">
+            Aggiungi parola
+          </button>
+        </form>
+
+        <div class="add-feedback hidden" id="addWordFeedback" role="status"></div>
+
+        <div class="setting-block">
+          <h3>Parole aggiunte da te (<span id="customWordsCount">0</span>)</h3>
+          <div class="custom-words-list" id="customWordsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Impostazioni & Guida iPhone -->
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="settingsTitle">Word Learning — Impostazioni</h2>
+        <button class="icon-btn" id="closeSettingsBtn" type="button" aria-label="Chiudi">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="setting-block">
+          <h3>Modalità carte</h3>
+          <p class="setting-desc">
+            Di default segue gli appunti: inglese (2 tasti) e italiano (3 opzioni). Puoi anche forzare tutto in modalità "Scrivi in inglese".
+          </p>
+          <div class="segmented-control">
+            <button type="button" class="seg-btn active" id="modeDefaultBtn">Come da appunti</button>
+            <button type="button" class="seg-btn" id="modeForceWriteBtn">Tutto IT → EN (Scrivi)</button>
+          </div>
+        </div>
+
+        <div class="setting-block">
+          <h3>Installa su iPhone 13 Pro</h3>
+          <ol class="guide-list">
+            <li>Apri questa pagina in <strong>Safari</strong> su iPhone.</li>
+            <li>Tocca il tasto <strong>Condividi</strong> (quadrato con freccia verso l'alto) in basso.</li>
+            <li>Scegli <strong>"Aggiungi alla schermata Home"</strong> e premi <strong>Aggiungi</strong>.</li>
+            <li>Aprila dall'icona <strong>Word Learning</strong>: andrà a tutto schermo anche offline.</li>
+          </ol>
+        </div>
+
+        <div class="setting-block">
+          <h3>Scorciatoie da tastiera (PC)</h3>
+          <p class="setting-desc">
+            Sul computer puoi usare i tasti <code>1</code>, <code>2</code>, <code>3</code> per scegliere le opzioni e <code>Invio</code> per passare alla parola successiva.
+          </p>
+        </div>
+
+        <div class="setting-block">
+          <h3>Riepilogo settimana</h3>
+          <p class="setting-desc" id="weeklyStatsText"></p>
+        </div>
+
+        <div class="setting-block setting-actions">
+          <div class="backup-row">
+            <button class="btn btn-secondary" id="exportBackupBtn" type="button">Esporta backup JSON</button>
+            <button class="btn btn-secondary" id="importBackupBtn" type="button">Importa backup</button>
+            <input class="hidden" id="importBackupInput" type="file" accept="application/json,.json" />
+          </div>
+          <button class="btn btn-secondary" id="resetTodayBtn" type="button">Azzera giorno corrente</button>
+          <button class="btn btn-danger-soft" id="resetAllBtn" type="button">Azzera tutti i progressi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./words.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
